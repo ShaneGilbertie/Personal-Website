@@ -1,0 +1,24 @@
+---
+const {profile} = Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const year=new Date().getUTCFullYear();
+---
+<footer class="site-footer frame">
+  <div class="footer-main">
+    <div class="footer-identity">
+      <p class="footer-name">{profile.name}</p>
+      <p>{profile.discipline}</p>
+      <p>{profile.institution}</p>
+    </div>
+    <nav class="footer-links" aria-label="Academic contact and resources">
+      <a href={'mailto:'+profile.academicEmail}>University email <span aria-hidden="true">↗</span></a>
+      <a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+      <a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href={base+profile.cv} download>Curriculum vitae (PDF) <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>© {year} {profile.name}</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
