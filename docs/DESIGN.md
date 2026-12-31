@@ -2,11 +2,11 @@
 
 ## Agreed requirements
 
-- Dedicated, symbol-led scientific interests immediately after the introductory divider and before About me; full-width academic work organized into presentations/conferences, coursework, technical skills and professional experience.
+- Dedicated, symbol-led scientific interests immediately after the introductory divider and before About me; academic work has a collapsed parent with independently expandable presentations/conferences, coursework, technical skills and professional experience; recognition and leadership has nested honors/awards and leadership/organizations sections.
 - Academic timeline under About, divided into past, present and future with planned milestones explicitly labeled. Project sections support downloadable code, inline source, figures, and supporting documentation where available.
 - Single-page academic and research portfolio. Name as identity; no separate logo or non-academic hobbies.
 - Research and computational projects have collapsible parent sections and independent, directly linkable expandable entries; the top Research & projects menu has nested categories driven by the same profile data.
-- Left introduction and right professional portrait; sticky navigation with dropdowns; summaries remain visible and details expand.
+- Left introduction and right professional portrait with an offset palette-accented frame; on narrow phones retain the portrait beside the name and place biography and actions across the full width below; sticky navigation with dropdowns; summaries remain visible and details expand.
 - Approximate reference palette: black, purple, copper, amber and cream. Light and dark themes.
 - Experimental scientific aesthetic, with straightforward and accessible navigation.
 - A slim full-width decorative particle-collision banner below the navigation, and a selectable interactive gallery for electromagnetic induction, N-body and N-pendulum at the bottom before the footer. The induction visualization supports camera orbit, playback and model parameter controls; the mechanics demonstrations support playback and model settings. The induction film is a WebGL fallback and the collider poster is a reduced-motion fallback. Synthetic/idealized physical models, not measured events or comprehensive detector or circuit simulations.

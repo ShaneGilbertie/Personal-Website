@@ -11,8 +11,12 @@ export function revealProjectHash(hash, doc) {
     target.open=true;
     return target;
   }
-  if(id==='research'||id==='projects'){
+  if(['research','projects','academic','recognition'].includes(id)){
     const folder=target.querySelector('details.section-folder');
+    if(folder){folder.open=true;return target;}
+  }
+  if(id==='about'||id==='contact'){
+    const folder=target.querySelector('details.section-details');
     if(folder){folder.open=true;return target;}
   }
   return null;

@@ -351,31 +351,44 @@
       "id": "recognition",
       "title": "Recognition & leadership",
       "summary": "Academic honors, mathematical modeling distinction, student organization leadership, and scientific outreach.",
-      "details": [
+      "details": [],
+      "groups": [
         {
-          "title": "Meritorious distinction",
-          "meta": "SCUDEM Mathematical Modeling Competition, COMAP · 2026",
-          "description": "Awarded to the team’s mathematical modeling submission."
+          "id": "recognition-honors",
+          "title": "Honors & awards",
+          "items": [
+            {
+              "title": "Meritorious distinction",
+              "meta": "SCUDEM Mathematical Modeling Competition, COMAP · 2026",
+              "description": "Awarded to the team’s mathematical modeling submission."
+            },
+            {
+              "title": "Sigma Pi Sigma",
+              "meta": "Physics Honor Society · Apr 2026",
+              "description": "Inducted in April 2026."
+            },
+            {
+              "title": "Dean’s List",
+              "meta": "Florida Institute of Technology · Fall 2025 and Spring 2026",
+              "description": "Recognized for academic achievement."
+            }
+          ]
         },
         {
-          "title": "Sigma Pi Sigma",
-          "meta": "Physics Honor Society · Apr 2026",
-          "description": "Inducted in April 2026."
-        },
-        {
-          "title": "Dean’s List",
-          "meta": "Florida Institute of Technology · Fall 2025 and Spring 2026",
-          "description": "Recognized for academic achievement."
-        },
-        {
-          "title": "Treasurer, Society of Physics Students",
-          "meta": "Florida Institute of Technology · Jan 2026–Present · Renewed for 2027",
-          "description": "Helped secure approximately $20,000 in funding for student participation in conferences, scientific meetings, and educational events. Managed organizational budgeting and supported conference travel, expense reimbursements, fundraising, and student outreach."
-        },
-        {
-          "title": "Vice President, Student Mathematical Society",
-          "meta": "Florida Institute of Technology · 2026–Present",
-          "description": "Student organization leadership."
+          "id": "recognition-leadership",
+          "title": "Leadership & organizations",
+          "items": [
+            {
+              "title": "Treasurer, Society of Physics Students",
+              "meta": "Florida Institute of Technology · Jan 2026–Present · Renewed for 2027",
+              "description": "Helped secure approximately $20,000 in funding for student participation in conferences, scientific meetings, and educational events. Managed organizational budgeting and supported conference travel, expense reimbursements, fundraising, and student outreach."
+            },
+            {
+              "title": "Vice President, Student Mathematical Society",
+              "meta": "Florida Institute of Technology · 2026–Present",
+              "description": "Student organization leadership."
+            }
+          ]
         }
       ]
     },

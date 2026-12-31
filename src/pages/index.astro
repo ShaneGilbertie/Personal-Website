@@ -6,6 +6,7 @@ import SimulationGallery from '../components/SimulationGallery.astro';
 import AcademicTimeline from '../components/AcademicTimeline.astro';
 import ScientificInterests from '../components/ScientificInterests.astro';
 import AcademicWork from '../components/AcademicWork.astro';
+import Recognition from '../components/Recognition.astro';
 import profile from '../content/profile.json';
 import '../styles/site.css';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
@@ -44,7 +45,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
     <div class="spectrum frame" aria-hidden="true"></div>
     <div class="portfolio frame">
       <ScientificInterests interests={profile.scientificInterests} />
-      {profile.sections.map(section => section.id === 'academic' ? <AcademicWork section={section} /> : <>
+      {profile.sections.map(section => section.id === 'academic' ? <AcademicWork section={section} /> : section.id === 'recognition' ? <Recognition section={section} /> : <>
       <PortfolioSection section={section}>
         <Fragment slot="timeline">{section.id === 'about' && <AcademicTimeline timeline={profile.timeline} />}</Fragment>
         {section.id === 'contact' && <div class="contact-links">
