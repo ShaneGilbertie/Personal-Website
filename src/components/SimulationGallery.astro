@@ -1,0 +1,37 @@
+---
+import ScientificAnimation from './ScientificAnimation.astro';
+---
+<section id="simulations" class="simulation-gallery" aria-labelledby="simulation-gallery-title">
+  <div class="frame gallery-heading">
+    <h2 id="simulation-gallery-title">Interactive simulations</h2>
+    <div class="simulation-selector" role="group" aria-label="Choose a simulation" hidden>
+      <button type="button" data-select-simulation="collider" aria-controls="collider-panel" aria-pressed="true">Particle collision</button>
+      <button type="button" data-select-simulation="induction" aria-controls="induction-panel" aria-pressed="false">Electromagnetic induction</button>
+    </div>
+  </div>
+  <div id="collider-panel" data-simulation-panel="collider" role="region" aria-label="Particle collision">
+    <ScientificAnimation kind="particle-collision" title="Particle collision" description="Explore synthetic proton collisions and charged-particle motion in a magnetic field." />
+  </div>
+  <div id="induction-panel" data-simulation-panel="induction" role="region" aria-label="Electromagnetic induction">
+    <ScientificAnimation kind="electromagnetic-induction" title="Electromagnetic induction" description="Explore changing magnetic flux and the induced current in an idealized solenoid." />
+  </div>
+</section>
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('.simulation-gallery')) {
+    const selector = gallery.querySelector<HTMLElement>('.simulation-selector');
+    const buttons = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-select-simulation]'));
+    const panels = Array.from(gallery.querySelectorAll<HTMLElement>('[data-simulation-panel]'));
+    function select(which: string) {
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.selectSimulation === which));
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.simulationPanel !== which;
+        if (panel.hidden) panel.querySelector('video')?.pause();
+      }
+    }
+    for (const button of buttons) button.addEventListener('click', () => select(button.dataset.selectSimulation!));
+    select('collider');
+    if (selector) selector.hidden = false;
+  }
+</script>

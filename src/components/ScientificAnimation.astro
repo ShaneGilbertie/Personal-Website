@@ -10,6 +10,10 @@ const collider=kind==='particle-collision';
       <source src={assets+kind+'.mp4'} type="video/mp4"/>
       Your browser does not support embedded video.
     </video>
+    {!collider && <div class="current-indicator" data-current-indicator hidden>
+      <span>Conventional current · viewed from +x end</span>
+      <output data-current-direction>No current</output>
+    </div>}
   </div>
   <div class="simulation-controls frame" hidden>
     <div class="sim-heading">
@@ -63,6 +67,7 @@ const collider=kind==='particle-collision';
           root.querySelector('.simulation-canvas')?.remove();
           root.querySelector('.simulation-controls')?.setAttribute('hidden','');
           root.querySelector('[data-fallback]')?.removeAttribute('hidden');
+          root.querySelector('[data-current-indicator]')?.setAttribute('hidden','');
         }
       };
       void init();

@@ -66,7 +66,7 @@ export function createViewport(root,{bloom=false,onFrame,onOrbitReset}={}){
   }
   const observer=new IntersectionObserver(e=>{visible=e[0].isIntersecting;last=0;dirty=true}, {threshold:.02});observer.observe(stage);
   new ResizeObserver(resize).observe(stage);
-  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);video.hidden=false;canvas.hidden=true;controls.hidden=true;root.querySelector('[data-fallback]').hidden=false;});
+  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);video.hidden=false;canvas.hidden=true;controls.hidden=true;root.querySelector('[data-fallback]').hidden=false;root.querySelector('[data-current-indicator]')?.setAttribute('hidden','');});
   stage.append(canvas);video.pause();video.hidden=true;controls.hidden=false;root.querySelector('[data-fallback]').hidden=true;
   setPlaying(playing);setOrbit(12);resize();raf=requestAnimationFrame(frame);
   return {scene,camera,renderer,invalidate:()=>{dirty=true},setPlaying, get playing(){return playing}};

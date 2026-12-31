@@ -1,7 +1,7 @@
 ---
 import Navigation from '../components/Navigation.astro';
 import PortfolioSection from '../components/PortfolioSection.astro';
-import ScientificAnimation from '../components/ScientificAnimation.astro';
+import SimulationGallery from '../components/SimulationGallery.astro';
 import profile from '../content/profile.json';
 import '../styles/site.css';
 ---
@@ -23,7 +23,6 @@ import '../styles/site.css';
   <a class="skip-link" href="#main">Skip to content</a>
   <Navigation name={profile.name} />
   <main id="main">
-    <ScientificAnimation kind="particle-collision" title="Particle collision" description="Explore synthetic proton collisions and charged-particle motion in a magnetic field." />
     <section class="hero frame" aria-labelledby="name">
       <div class="hero-copy">
         <p class="institution">{profile.institution}</p>
@@ -42,11 +41,11 @@ import '../styles/site.css';
         {section.id === 'contact' && <a href={profile.github}>GitHub profile ↗</a>}
       </PortfolioSection>)}
     </div>
+    <SimulationGallery />
   </main>
   <footer class="site-footer frame">
     <span>Shane Gilbertie</span>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <ScientificAnimation kind="electromagnetic-induction" title="Electromagnetic induction" description="Explore changing magnetic flux and the induced current in an idealized solenoid." />
 </body>
 </html>

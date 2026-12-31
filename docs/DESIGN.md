@@ -6,7 +6,7 @@
 - Left introduction and right professional portrait; sticky navigation with dropdowns; summaries remain visible and details expand.
 - Approximate reference palette: black, purple, copper, amber and cream. Light and dark themes.
 - Experimental scientific aesthetic, with straightforward and accessible navigation.
-- Interactive 3D particle collision at the top and electromagnetic induction at the very bottom. Both support camera orbit, playback, and model parameter controls. Original prerendered MP4s remain available as fallback when WebGL is unavailable. Synthetic/idealized physical models, not measured events or comprehensive detector or circuit simulations.
+- Interactive 3D particle collision and electromagnetic induction in one selectable gallery at the bottom, before the footer. Both support camera orbit, playback, and model parameter controls. Original prerendered MP4s remain available as fallback when WebGL is unavailable. Synthetic/idealized physical models, not measured events or comprehensive detector or circuit simulations.
 - Horizontally looping strip of scientific imagery near the bottom, pausable, sourced and credited.
 - Level II interactive project demonstrations: N-body, N-pendulum and selected MATLAB work. Reuse the owner's numerical code where suitable; validate ports against original outputs.
 - No comprehensive mathematical notes or chronological research log in the initial scope.
