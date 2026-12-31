@@ -9,14 +9,10 @@ import ProjectDemo from './ProjectDemo.astro';
       <p>I created this section to share visualizations of mathematical and physical calculations that I have explored and found particularly interesting. Some are drawn directly from my personal projects and academic research, while others illustrate physical phenomena I enjoy investigating.</p>
     </div>
     <div class="simulation-selector" role="group" aria-label="Choose a simulation" hidden>
-      <button type="button" data-select-simulation="collider" aria-controls="collider-panel" aria-pressed="true">Particle collision</button>
-      <button type="button" data-select-simulation="induction" aria-controls="induction-panel" aria-pressed="false">Electromagnetic induction</button>
+      <button type="button" data-select-simulation="induction" aria-controls="induction-panel" aria-pressed="true">Electromagnetic induction</button>
       <button type="button" data-select-simulation="nbody" aria-controls="nbody-panel" aria-pressed="false">N-body dynamics</button>
       <button type="button" data-select-simulation="pendulum" aria-controls="pendulum-panel" aria-pressed="false">N-pendulum</button>
     </div>
-  </div>
-  <div id="collider-panel" data-simulation-panel="collider" role="region" aria-label="Particle collision">
-    <ScientificAnimation kind="particle-collision" title="Particle collision" description="Explore synthetic proton collisions and charged-particle motion in a magnetic field." />
   </div>
   <div id="induction-panel" data-simulation-panel="induction" role="region" aria-label="Electromagnetic induction">
     <ScientificAnimation kind="electromagnetic-induction" title="Electromagnetic induction" description="Explore changing magnetic flux and the induced current in an idealized solenoid." />
@@ -40,7 +36,7 @@ import ProjectDemo from './ProjectDemo.astro';
     }
     for (const button of buttons) button.addEventListener('click', () => select(button.dataset.selectSimulation!));
     for(const link of document.querySelectorAll<HTMLElement>('[data-open-simulation]'))link.addEventListener('click',()=>select(link.dataset.openSimulation!));
-    select('collider');
+    select('induction');
     if (selector) selector.hidden = false;
   }
 </script>
