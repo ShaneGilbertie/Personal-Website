@@ -1,0 +1,20 @@
+---
+const {materials}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const local=(href:string)=>href.startsWith('/')?base+href:href;
+---
+{materials && <div class="project-materials">
+  {(materials.links?.length || materials.figures?.length || materials.code?.length) ? <h4>Project materials</h4> : null}
+  {materials.figures?.length > 0 && <div class="project-figures">
+    {materials.figures.map(figure => (
+      <figure><a href={local(figure.src)}><img src={local(figure.src)} alt={figure.alt} loading="lazy" decoding="async" /></a><figcaption>{figure.caption}</figcaption></figure>
+    ))}
+  </div>}
+  {materials.links?.length > 0 && <ul class="material-links">
+    {materials.links.map(link => <li><a href={local(link.href)} download={link.download || undefined}>{link.label}{link.href.startsWith('https://')?' ↗':''}</a>{link.type && <span>{link.type}</span>}</li>)}
+  </ul>}
+  {materials.code?.length > 0 && materials.code.map(file => (
+    <details class="project-code"><summary>{file.label}</summary><pre><code>{file.source}</code></pre>{file.href && <a href={local(file.href)} download>Download source file</a>}</details>
+  ))}
+  {materials.pending?.length > 0 && <p class="material-pending">Materials pending: {materials.pending.join(' · ')}.</p>}
+</div>}

@@ -2,6 +2,7 @@
 import Navigation from '../components/Navigation.astro';
 import PortfolioSection from '../components/PortfolioSection.astro';
 import SimulationGallery from '../components/SimulationGallery.astro';
+import AcademicTimeline from '../components/AcademicTimeline.astro';
 import profile from '../content/profile.json';
 import '../styles/site.css';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
@@ -30,7 +31,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
         <h1 id="name">Shane<br/>Gilbertie<span>.</span></h1>
         <p class="discipline">{profile.discipline}</p>
         <p class="bio">{profile.intro}</p>
-        <div class="hero-actions"><a class="primary-link" href="#research">Explore research <span aria-hidden="true">↘</span></a><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-actions"><a class="primary-link" href="#research">Explore research <span aria-hidden="true">↘</span></a><a href={base+profile.cv} download>Download CV <span aria-hidden="true">↓</span></a><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="portrait-frame">
         <img src={base+profile.portrait} alt="Shane Gilbertie seated among orchids" width="924" height="2000" decoding="async" fetchpriority="high" />
@@ -39,7 +40,9 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
     <div class="spectrum frame" aria-hidden="true"></div>
     <div class="portfolio frame">
       {profile.sections.map(section => <PortfolioSection section={section}>
+        <Fragment slot="below">{section.id === 'about' && <AcademicTimeline timeline={profile.timeline} />}</Fragment>
         {section.id === 'contact' && <div class="contact-links">
+          <a href={base+profile.cv} download>Download CV (PDF)</a>
           <a href={'mailto:'+profile.academicEmail}>University email</a>
           <a href={profile.github}>GitHub ↗</a>
           <a href={profile.linkedin}>LinkedIn ↗</a>

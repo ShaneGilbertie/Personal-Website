@@ -43,7 +43,12 @@
           "title": "Inverse Beamforming for Ionospheric Electromagnetic Reconstruction",
           "meta": "Florida Institute of Technology · Jan–Aug 2026 · Supervisor: Dr. Paul Martin",
           "description": "Investigated whether inverse beamforming methods adapted from acoustics could support ionospheric electromagnetic reconstruction and imaging. Helped identify, adapt, and integrate physical equations based on Spherical Elementary Current Systems (SECS) into a Python computational pipeline; developed tools for analyzing magnetometer measurements along the eastern seaboard of the United States.",
-          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging."
+          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging.",
+          "materials": {
+            "pending": [
+              "Approved research plots, reconstruction outputs and any shareable source code"
+            ]
+          }
         }
       ]
     },
@@ -55,19 +60,57 @@
         {
           "title": "Optimization of Spider Monkey Foraging Strategies Using Differential Equations",
           "meta": "SCUDEM Mathematical Modeling Competition, COMAP · Oct–Nov 2026 · Meritorious distinction",
-          "description": "Collaborated on a model of two spider monkeys foraging under distance and communication constraints, including truthful signaling and deception. Incorporated probability theory and scientific literature into the model, derived an uncoupled ordinary differential equation, and performed numerical analysis in MATLAB. Contributed to the final submission and a ten-minute team presentation."
+          "description": "Collaborated on a model of two spider monkeys foraging under distance and communication constraints, including truthful signaling and deception. Incorporated probability theory and scientific literature into the model, derived an uncoupled ordinary differential equation, and performed numerical analysis in MATLAB. Contributed to the final submission and a ten-minute team presentation.",
+          "additional": "The team modeled how distance, communication, and the accuracy of information affect cooperative foraging. The MATLAB analysis supported the differential-equation model and the competition presentation.",
+          "materials": {
+            "pending": [
+              "Final MATLAB scripts and numerical figures",
+              "Team presentation and supporting documentation"
+            ]
+          }
         },
         {
-          "title": "N-body gravitational dynamics",
-          "description": "Interactive demonstration planned; source implementation and scientific details to be reviewed."
+          "title": "Orbital mechanics and N-body dynamics",
+          "description": "A self-directed orbital mechanics project built from Newtonian gravitational dynamics, beginning with the two-body problem and designed to extend to three-dimensional and generalized N-body systems.",
+          "meta": "Independent project · Python / Jupyter",
+          "additional": "The available notebook contains early gravitational calculations and Phase 1 planning. The full interactive N-body demonstration is still planned.",
+          "materials": {
+            "links": [
+              {
+                "label": "Project repository",
+                "href": "https://github.com/ShaneGilbertie/orbital-mechanics-simulator",
+                "type": "GitHub"
+              },
+              {
+                "label": "Jupyter notebook",
+                "href": "https://github.com/ShaneGilbertie/orbital-mechanics-simulator/blob/master/notebooks/orbit.ipynb",
+                "type": "Python / Jupyter"
+              },
+              {
+                "label": "Project overview",
+                "href": "https://github.com/ShaneGilbertie/orbital-mechanics-simulator/blob/master/README-Orbital-Mechanics.md",
+                "type": "Documentation"
+              }
+            ]
+          }
         },
         {
           "title": "N-pendulum dynamics",
-          "description": "Interactive demonstration planned; source implementation and scientific details to be reviewed."
+          "description": "Interactive demonstration planned; source implementation and scientific details to be reviewed.",
+          "materials": {
+            "pending": [
+              "Source implementation, derivation and simulation output"
+            ]
+          }
         },
         {
           "title": "MATLAB visualizations",
-          "description": "Selected visualizations to be added after reviewing the original code."
+          "description": "Selected visualizations to be added after reviewing the original code.",
+          "materials": {
+            "pending": [
+              "Original MATLAB scripts and generated figures"
+            ]
+          }
         }
       ]
     },
@@ -141,11 +184,77 @@
     {
       "id": "contact",
       "title": "CV & contact",
-      "summary": "Academic background, professional profiles, and university contact information.",
+      "summary": "Download my curriculum vitae or find my professional profiles and university contact information.",
       "details": [
         {
           "title": "Curriculum vitae",
-          "description": "Education, research, projects, academic honors, skills, leadership, and professional experience are available in the sections above."
+          "description": "Full curriculum vitae, including education, research, projects, academic honors, skills, leadership, and professional experience."
+        }
+      ]
+    }
+  ],
+  "cv": "/documents/Shane_Gilbertie_CV.pdf",
+  "timeline": [
+    {
+      "phase": "Past",
+      "period": "2025–2026",
+      "events": [
+        {
+          "date": "May 2025",
+          "title": "Associate’s degree",
+          "description": "Health Sciences · Indian River State College"
+        },
+        {
+          "date": "Jan–Aug 2026",
+          "title": "Ionospheric reconstruction",
+          "description": "Inverse beamforming research"
+        },
+        {
+          "date": "Mar–Apr 2026",
+          "title": "Scientific involvement",
+          "description": "APS Global Physics Summit · Sigma Pi Sigma"
+        },
+        {
+          "date": "Oct–Nov 2026",
+          "title": "SCUDEM",
+          "description": "Meritorious distinction, differential equations modeling"
+        }
+      ]
+    },
+    {
+      "phase": "Present",
+      "period": "Current academic work",
+      "events": [
+        {
+          "date": "Ongoing",
+          "title": "Florida Tech",
+          "description": "Physics and Applied Mathematics double major"
+        },
+        {
+          "date": "2026–Present",
+          "title": "Student leadership",
+          "description": "Society of Physics Students treasurer · Student Mathematical Society vice president"
+        },
+        {
+          "date": "Oct 2026–Present",
+          "title": "Physics and Space Sciences",
+          "description": "Departmental clerical assistant"
+        }
+      ]
+    },
+    {
+      "phase": "Future",
+      "period": "Planned / expected",
+      "events": [
+        {
+          "date": "Spring 2027",
+          "title": "Sine-Gordon equation",
+          "description": "Planned undergraduate mathematics research"
+        },
+        {
+          "date": "May 2029",
+          "title": "Bachelor’s degree",
+          "description": "Expected graduation · Physics and Applied Mathematics"
         }
       ]
     }

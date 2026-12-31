@@ -1,4 +1,5 @@
 ---
+import ProjectMaterials from './ProjectMaterials.astro';
 const { section } = Astro.props;
 ---
 <section id={section.id} class="portfolio-section" aria-labelledby={section.id + '-heading'}>
@@ -15,9 +16,11 @@ const { section } = Astro.props;
           {item.meta && <p class="item-meta">{item.meta}</p>}
           <p>{item.description}</p>
           {item.additional && <p>{item.additional}</p>}
+          {item.materials && <ProjectMaterials materials={item.materials} /> }
         </article>
       )) : <p class="muted">Content to be added and reviewed with Shane.</p>}
       <slot />
     </div>
   </details>
+  <slot name="below" />
 </section>

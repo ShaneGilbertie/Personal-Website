@@ -2,6 +2,7 @@
 
 ## Agreed requirements
 
+- Academic timeline under About, divided into past, present and future with planned milestones explicitly labeled. Project sections support downloadable code, inline source, figures, and supporting documentation where available.
 - Single-page academic and research portfolio. Name as identity; no separate logo or non-academic hobbies.
 - Left introduction and right professional portrait; sticky navigation with dropdowns; summaries remain visible and details expand.
 - Approximate reference palette: black, purple, copper, amber and cream. Light and dark themes.

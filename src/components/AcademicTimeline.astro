@@ -1,0 +1,25 @@
+---
+const {timeline} = Astro.props;
+---
+<section class="academic-timeline" aria-labelledby="timeline-heading">
+  <h3 id="timeline-heading">Academic timeline</h3>
+  <div class="timeline-columns">
+    {timeline.map(group => (
+      <section class:list={['timeline-phase', 'timeline-'+group.phase.toLowerCase()]} aria-label={group.phase}>
+        <div class="timeline-phase-heading">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <div><h4>{group.phase}</h4><p>{group.period}</p></div>
+        </div>
+        <ol>
+          {group.events.map(event => (
+            <li>
+              <span class="timeline-date">{event.date}</span>
+              <strong>{event.title}</strong>
+              <span class="timeline-description">{event.description}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</section>
