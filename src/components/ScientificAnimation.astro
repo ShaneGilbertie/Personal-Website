@@ -1,55 +1,72 @@
 ---
-interface Props {
-  kind: 'particle-collision' | 'electromagnetic-induction';
-  title: string;
-  description: string;
-}
-const { kind, title, description } = Astro.props;
-const assets = import.meta.env.BASE_URL.replace(/\/$/, '') + '/animations/';
+interface Props { kind:'particle-collision'|'electromagnetic-induction';title:string;description:string; }
+const {kind,title,description}=Astro.props;
+const assets=import.meta.env.BASE_URL.replace(/\/$/,'')+'/animations/';
+const collider=kind==='particle-collision';
 ---
-<figure class:list={['scientific-animation', kind]}>
-  <video
-    class="scientific-video"
-    controls
-    muted
-    playsinline
-    loop
-    preload="metadata"
-    poster={assets + kind + '.webp'}
-    aria-label={title}
-    aria-describedby={kind + '-description'}
-  >
-    <source src={assets + kind + '.mp4'} type="video/mp4" />
-    Your browser does not support embedded video.
-  </video>
-  <figcaption class="frame" id={kind + '-description'}>
-    <span>{title}</span>
-    <span>{description}</span>
+<figure class:list={['scientific-animation',kind]} data-simulation={collider?'collider':'induction'}>
+  <div class="simulation-stage">
+    <video class="scientific-video" controls muted playsinline loop preload="none" poster={assets+kind+'.webp'} aria-label={title} aria-describedby={kind+'-description'}>
+      <source src={assets+kind+'.mp4'} type="video/mp4"/>
+      Your browser does not support embedded video.
+    </video>
+  </div>
+  <div class="simulation-controls frame" hidden>
+    <div class="sim-heading">
+      <div><h2>{title}</h2><p id={kind+'-description'}>{description}</p></div>
+      <div class="sim-actions">
+        <button type="button" data-play aria-pressed="false">Play</button>
+        {collider ? <><button type="button" data-replay>Replay</button><button type="button" data-new-event>New event</button></> : <button type="button" data-restart>Restart</button>}
+        <button type="button" data-reset-view>Reset view</button>
+      </div>
+    </div>
+    <div class="sim-inputs">
+      <label>View angle <output data-angle-value>12°</output><input aria-label="Rotate about horizontal axis" data-view-angle type="range" min="-180" max="180" step="1" value="12"/></label>
+      <label>Zoom<input data-zoom type="range" min=".65" max="1.45" step=".05" value="1" aria-label="Camera zoom"/></label>
+      {collider ? <>
+        <label>Incoming protons<select data-pairs aria-label="Incoming proton count"><option value="1">2 (1 pair)</option><option value="2">4 (2 pairs)</option><option value="3">6 (3 pairs)</option></select></label>
+        <label>Pion pairs per collision<select data-pions><option value="8">8</option><option value="16">16</option><option value="24" selected>24</option><option value="32">32</option></select></label>
+        <label>Magnetic field<select data-field><option value="0">0 T</option><option value="1.9">1.9 T</option><option value="3.8" selected>3.8 T</option><option value="5.7">5.7 T</option></select></label>
+        <label>Playback speed<select data-speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+      </> : <>
+        <label>Coil turns<select data-turns><option value="10">10</option><option value="16">16</option><option value="24" selected>24</option><option value="30">30</option></select></label>
+        <label>Magnet speed<select data-magnet-speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+        <label>Dipole moment<select data-moment><option value="2.3">2.3 A·m²</option><option value="4.6" selected>4.6 A·m²</option><option value="9.2">9.2 A·m²</option></select></label>
+        <label class="sim-checkbox"><input type="checkbox" data-field-lines checked/> Show field lines</label>
+      </>}
+    </div>
+    <div class="sim-meta">
+      {collider?<output data-event-status aria-live="off"></output>:<output data-induction-status aria-live="off"></output>}
+      <span>Drag to orbit · use arrow keys when focused</span>
+    </div>
+  </div>
+  <figcaption class="frame" data-fallback>
+    <span>{title}</span><span>{description} · Prerendered fallback</span>
   </figcaption>
 </figure>
 <script>
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const videos = document.querySelectorAll<HTMLVideoElement>('.scientific-video');
-  const started = new WeakSet<HTMLVideoElement>();
-  const pausedOffscreen = new WeakSet<HTMLVideoElement>();
-
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const video = entry.target as HTMLVideoElement;
-      if (entry.isIntersecting) {
-        if (!preference.matches && (!started.has(video) || pausedOffscreen.has(video))) {
-          started.add(video);
-          pausedOffscreen.delete(video);
-          video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+  // Lazy WebGL initialization avoids consuming GPU resources for a distant panel.
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const root=entry.target as HTMLElement;observer.unobserve(root);
+      const init=async()=>{
+        try{
+          if(root.dataset.simulation==='collider'){
+            const {mountCollider}=await import('../simulations/collider.js');mountCollider(root);
+          }else{
+            const {mountInduction}=await import('../simulations/induction.js');mountInduction(root);
+          }
+        }catch(error){
+          console.warn('Interactive visualization unavailable; using video fallback.',error);
+          root.querySelector('video')?.removeAttribute('hidden');
+          root.querySelector('.simulation-canvas')?.remove();
+          root.querySelector('.simulation-controls')?.setAttribute('hidden','');
+          root.querySelector('[data-fallback]')?.removeAttribute('hidden');
         }
-      } else if (!video.paused) {
-        pausedOffscreen.add(video);
-        video.pause();
-      }
+      };
+      void init();
     }
-  }, { threshold: .15 });
-  videos.forEach(video => observer.observe(video));
-  preference.addEventListener('change', () => {
-    if (preference.matches) videos.forEach(video => video.pause());
-  });
+  },{rootMargin:'200px'});
+  document.querySelectorAll('[data-simulation]').forEach(root=>observer.observe(root));
 </script>

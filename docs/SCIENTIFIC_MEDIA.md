@@ -1,6 +1,6 @@
 # Scientific decorative media
 
-These original silent films are prerendered, not live simulations. Their camera, display time, bloom, brightness, bunch envelope and visible trail retention are artistic. The particle paths and induction circuit response follow the idealized equations below. The site intentionally labels the collision events synthetic and the induction model idealized.
+The website now uses interactive browser-based 3D simulations by default, with the original silent prerendered films retained as a fallback. Their camera, display time, bloom, brightness, bunch envelope and visible trail retention are artistic. The particle paths and induction circuit response follow the idealized equations below. The site intentionally labels the collision events synthetic and the induction model idealized.
 
 ## Particle collision
 
@@ -27,3 +27,9 @@ npm run build
 ```
 
 The source writes the MP4s and WebP poster images into public/animations.
+
+## Interactive controls
+
+The browser implementation is in `src/simulations/`. `physics.js` contains independently testable model functions; `collider.js` and `induction.js` render them using Three.js. The collider control specifies the number of opposing proton pairs (1–3), each treated as an independent two-proton interaction at a slightly offset vertex; it is not a simultaneous many-body scattering calculation. The outgoing pion multiplicity and uniform magnetic field are adjustable. Each per-pair event has 56 GeV total COM energy, and events are regenerated with new seeds. The synthetic distribution is not a QCD event generator. The solenoid control changes the number of ideal thin turns, the prescribed magnet's speed, and its dipole moment. The model calculates linked flux, EMF and RL current; a continuous 3D copper helix stands in for the discrete thin loops. The coil's own field and magnet back-reaction are omitted. The opaque wire uses depth-tested geometry and field lines can be hidden. Both viewers support rotation about the horizontal beam/coil axis, drag orbit, keyboard orbit, zoom, and pause.
+
+Run `npm test` to check conservation, the field-free track limit, the initial Lorentz velocity and Faraday/RL calculations.
