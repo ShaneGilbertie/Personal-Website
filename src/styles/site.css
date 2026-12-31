@@ -237,3 +237,38 @@ h1 span { color:var(--warm); }
 /* The timeline is part of the expandable About me content and needs full width. */
 #about .section-details[open] { grid-column:1/-1; }
 #about .academic-timeline { margin-top:1.35rem; padding-top:1.1rem; }
+
+/* Scientific interests: concise symbol-led categories, not a collapsed paragraph. */
+.interest-section, .academic-section { grid-template-columns:1fr; gap:1.35rem; }
+.interest-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2.7vw,2rem); }
+.interest-entry { padding:1rem .1rem .4rem; min-width:0; border-top:1px solid var(--line); }
+.interest-symbol { display:inline-grid; place-items:center; width:3rem; height:3rem; font-family:Georgia,'Times New Roman',serif; font-size:1.8rem; line-height:1; color:var(--accent); border:1px solid var(--line); border-radius:50%; margin-bottom:.8rem; }
+.interest-entry:nth-child(2) .interest-symbol { color:var(--warm); }
+.interest-entry h3 { font-size:1.04rem; line-height:1.4; font-weight:650; margin:0 0 .4rem; }
+.interest-entry p { font-size:.92rem; color:var(--muted); margin:0; }
+.academic-content { display:grid; gap:2rem; min-width:0; }
+.academic-group { min-width:0; border-top:1px solid var(--line); padding-top:1rem; }
+.academic-group > h3 { font-family:Georgia,'Times New Roman',serif; font-size:1.5rem; font-weight:400; line-height:1.25; margin:0 0 1rem; letter-spacing:-.025em; }
+.academic-entry { display:grid; grid-template-columns:minmax(100px,155px) minmax(0,1fr); gap:.8rem 1.5rem; padding:.15rem 0 1.3rem; }
+.academic-entry + .academic-entry { padding-top:1rem; border-top:1px solid var(--line); }
+.academic-date,.academic-context { font-size:.77rem; color:var(--warm); font-weight:600; line-height:1.5; }
+.academic-date { padding-top:.15rem; }
+.academic-entry-copy h4 { font-size:1.13rem; line-height:1.4; font-weight:650; margin:.2rem 0 .35rem; }
+.academic-entry-copy p { color:var(--muted); font-size:.91rem; max-width:76ch; margin:.2rem 0; }
+.academic-entry-copy .academic-context { color:var(--warm); font-size:.78rem; }
+.academic-entry-copy .project-materials { margin-top:.7rem; }
+.academic-entry-copy .project-materials h4 { font-size:.85rem; }
+.academic-columns { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,5vw,4rem); }
+.academic-list-group + .academic-list-group { margin-top:1.1rem; }
+.academic-list-group h4 { font-size:.95rem; line-height:1.5; margin:0 0 .4rem; font-weight:650; }
+.academic-list-group ul { margin:0; padding-left:1.1rem; color:var(--muted); font-size:.9rem; line-height:1.65; }
+.academic-note { font-size:.78rem; color:var(--muted); border-left:2px solid var(--line); padding-left:.7rem; margin-top:1.15rem; }
+@media(max-width:700px) {
+  .interest-grid, .academic-columns { grid-template-columns:1fr; gap:1.25rem; }
+  .interest-entry { display:grid; grid-template-columns:3rem minmax(0,1fr); gap:0 .85rem; align-items:start; }
+  .interest-symbol { grid-row:1 / 3; margin:0; }
+  .interest-entry h3 { margin:.15rem 0 .3rem; }
+  .interest-entry p { grid-column:2; }
+  .academic-entry { grid-template-columns:1fr; gap:.3rem; }
+  .academic-content { gap:1.5rem; }
+}

@@ -1,0 +1,61 @@
+---
+import ProjectMaterials from './ProjectMaterials.astro';
+const {section}=Astro.props;
+const {presentations,coursework,courseworkNote,skills,experience}=section.groups;
+---
+<section id="academic" class="portfolio-section academic-section" aria-labelledby="academic-heading">
+  <div class="section-intro">
+    <h2 id="academic-heading">{section.title}</h2>
+    <p>{section.summary}</p>
+  </div>
+  <div class="academic-content">
+    <section class="academic-group" aria-labelledby="academic-presentations">
+      <h3 id="academic-presentations">Presentations & conferences</h3>
+      {presentations.map(item=>(
+        <article class="academic-entry">
+          <div class="academic-date">{item.date}</div>
+          <div class="academic-entry-copy">
+            <p class="academic-context">{item.context}</p>
+            <h4>{item.title}</h4>
+            <p>{item.description}</p>
+            {item.materials && <ProjectMaterials materials={item.materials} />}
+          </div>
+        </article>
+      ))}
+    </section>
+    <div class="academic-columns">
+      <section class="academic-group" aria-labelledby="academic-coursework">
+        <h3 id="academic-coursework">Selected coursework</h3>
+        {coursework.map(group=>(
+          <div class="academic-list-group">
+            <h4>{group.title}</h4>
+            <ul>{group.items.map(item=><li>{item}</li>)}</ul>
+          </div>
+        ))}
+        <p class="academic-note">{courseworkNote}</p>
+      </section>
+      <section class="academic-group" aria-labelledby="academic-skills">
+        <h3 id="academic-skills">Technical skills</h3>
+        {skills.map(group=>(
+          <div class="academic-list-group">
+            <h4>{group.title}</h4>
+            <ul>{group.items.map(item=><li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+    </div>
+    <section class="academic-group" aria-labelledby="academic-experience">
+      <h3 id="academic-experience">Professional experience</h3>
+      {experience.map(item=>(
+        <article class="academic-entry">
+          <div class="academic-date">{item.date}</div>
+          <div class="academic-entry-copy">
+            <p class="academic-context">{item.context}</p>
+            <h4>{item.title}</h4>
+            <p>{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</section>

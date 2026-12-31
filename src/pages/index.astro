@@ -4,6 +4,8 @@ import CollisionBanner from '../components/CollisionBanner.astro';
 import PortfolioSection from '../components/PortfolioSection.astro';
 import SimulationGallery from '../components/SimulationGallery.astro';
 import AcademicTimeline from '../components/AcademicTimeline.astro';
+import ScientificInterests from '../components/ScientificInterests.astro';
+import AcademicWork from '../components/AcademicWork.astro';
 import profile from '../content/profile.json';
 import '../styles/site.css';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
@@ -41,7 +43,8 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
     </section>
     <div class="spectrum frame" aria-hidden="true"></div>
     <div class="portfolio frame">
-      {profile.sections.map(section => <PortfolioSection section={section}>
+      {profile.sections.map(section => section.id === 'academic' ? <AcademicWork section={section} /> : <>
+      <PortfolioSection section={section}>
         <Fragment slot="timeline">{section.id === 'about' && <AcademicTimeline timeline={profile.timeline} />}</Fragment>
         {section.id === 'contact' && <div class="contact-links">
           <a href={base+profile.cv} download>Download CV (PDF)</a>
@@ -49,7 +52,9 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
           <a href={profile.github}>GitHub ↗</a>
           <a href={profile.linkedin}>LinkedIn ↗</a>
         </div>}
-      </PortfolioSection>)}
+      </PortfolioSection>
+      {section.id === 'about' && <ScientificInterests interests={profile.scientificInterests} />}
+      </>)}
     </div>
     <SimulationGallery />
   </main>

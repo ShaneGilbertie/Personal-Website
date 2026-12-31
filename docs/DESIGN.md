@@ -2,6 +2,7 @@
 
 ## Agreed requirements
 
+- Dedicated, symbol-led scientific interests; full-width academic work organized into presentations/conferences, coursework, technical skills and professional experience.
 - Academic timeline under About, divided into past, present and future with planned milestones explicitly labeled. Project sections support downloadable code, inline source, figures, and supporting documentation where available.
 - Single-page academic and research portfolio. Name as identity; no separate logo or non-academic hobbies.
 - Research and computational projects have independent, directly linkable expandable entries; the top Research & projects menu has nested categories driven by the same profile data.
