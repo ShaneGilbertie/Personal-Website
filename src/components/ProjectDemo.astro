@@ -1,0 +1,37 @@
+---
+const {kind}=Astro.props;
+const orbit=kind==='nbody';
+const title=orbit?'N-body orbital dynamics':'Generalized N-pendulum';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<figure class="scientific-animation project-demo" data-project-demo={kind}>
+  <div class="simulation-stage project-demo-stage">
+    <canvas class="project-demo-canvas" width="1000" height="500" role="img" aria-label={orbit?'Planar projection showing gravitational trajectories':'Planar chain of interconnected pendulum links'}></canvas>
+    <div class="project-metric" data-metric>Ready to simulate</div>
+  </div>
+  <div class="simulation-controls frame">
+    <div class="sim-heading">
+      <div><h2>{title}</h2><p>{orbit?'Softened Newtonian gravity · Velocity Verlet · normalized units (G = 1, ε = 1) · planar projection of 3D state':'Undamped Lagrangian dynamics · fixed-step RK4 in the browser · original Python uses adaptive DOP853'}</p></div>
+      <div class="sim-actions"><button type="button" data-play aria-pressed="false">Play</button><button type="button" data-reset>Reset</button></div>
+    </div>
+    <div class="sim-inputs">
+      <label>{orbit?'Number of bodies':'Number of links'}
+        <select data-count>
+          {(orbit?[2,3,5,8]:[1,2,3,4,5,6,7,8]).map(n=><option value={n} selected={n===(orbit?5:3)}>{n}</option>)}
+        </select>
+      </label>
+      {!orbit && <label>Starting angle <output data-angle-output>77°</output><input type="range" data-start-angle min="10" max="150" step="1" value="77"/></label>}
+      <label>Playback speed<select data-speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      {orbit && <label class="sim-checkbox"><input type="checkbox" data-trails checked/> Show trajectories</label>}
+    </div>
+    <div class="sim-meta"><span>{orbit?'Illustrative initial conditions; not the original benchmark runs.':'Up to eight links in this browser demo; the model supports arbitrary n.'}</span><span>Energy change is a numerical diagnostic, not measured data.</span></div>
+    <div class="contact-links"><a href={base+'/projects/'+(orbit?'nbody':'pendulum')+'/python-source.zip'} download>Download original Python source ↓</a><a href={base+'/projects/browser/project-physics.js'} download>Browser physics source ↓</a><a href={base+'/projects/browser/project-demo.js'} download>Browser interface source ↓</a><a href="#projects">Project details ↑</a></div>
+    <noscript><p>Enable JavaScript to run this simulation. Original Python source is available above.</p></noscript>
+  </div>
+</figure>
+<script>
+  import { mountProjectDemo } from '../simulations/project-demo.js';
+  for(const root of document.querySelectorAll<HTMLElement>('[data-project-demo]')){
+    mountProjectDemo(root);
+  }
+</script>

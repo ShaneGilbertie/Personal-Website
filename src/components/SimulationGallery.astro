@@ -1,5 +1,6 @@
 ---
 import ScientificAnimation from './ScientificAnimation.astro';
+import ProjectDemo from './ProjectDemo.astro';
 ---
 <section id="simulations" class="simulation-gallery" aria-labelledby="simulation-gallery-title">
   <div class="frame gallery-heading">
@@ -7,6 +8,8 @@ import ScientificAnimation from './ScientificAnimation.astro';
     <div class="simulation-selector" role="group" aria-label="Choose a simulation" hidden>
       <button type="button" data-select-simulation="collider" aria-controls="collider-panel" aria-pressed="true">Particle collision</button>
       <button type="button" data-select-simulation="induction" aria-controls="induction-panel" aria-pressed="false">Electromagnetic induction</button>
+      <button type="button" data-select-simulation="nbody" aria-controls="nbody-panel" aria-pressed="false">N-body dynamics</button>
+      <button type="button" data-select-simulation="pendulum" aria-controls="pendulum-panel" aria-pressed="false">N-pendulum</button>
     </div>
   </div>
   <div id="collider-panel" data-simulation-panel="collider" role="region" aria-label="Particle collision">
@@ -15,6 +18,8 @@ import ScientificAnimation from './ScientificAnimation.astro';
   <div id="induction-panel" data-simulation-panel="induction" role="region" aria-label="Electromagnetic induction">
     <ScientificAnimation kind="electromagnetic-induction" title="Electromagnetic induction" description="Explore changing magnetic flux and the induced current in an idealized solenoid." />
   </div>
+  <div id="nbody-panel" data-simulation-panel="nbody" role="region" aria-label="N-body dynamics"><ProjectDemo kind="nbody" /></div>
+  <div id="pendulum-panel" data-simulation-panel="pendulum" role="region" aria-label="N-pendulum"><ProjectDemo kind="pendulum" /></div>
 </section>
 <script>
   for (const gallery of document.querySelectorAll<HTMLElement>('.simulation-gallery')) {
@@ -31,6 +36,7 @@ import ScientificAnimation from './ScientificAnimation.astro';
       }
     }
     for (const button of buttons) button.addEventListener('click', () => select(button.dataset.selectSimulation!));
+    for(const link of document.querySelectorAll<HTMLElement>('[data-open-simulation]'))link.addEventListener('click',()=>select(link.dataset.openSimulation!));
     select('collider');
     if (selector) selector.hidden = false;
   }

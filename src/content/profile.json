@@ -43,74 +43,195 @@
           "title": "Inverse Beamforming for Ionospheric Electromagnetic Reconstruction",
           "meta": "Florida Institute of Technology · Jan–Aug 2026 · Supervisor: Dr. Paul Martin",
           "description": "Investigated whether inverse beamforming methods adapted from acoustics could support ionospheric electromagnetic reconstruction and imaging. Helped identify, adapt, and integrate physical equations based on Spherical Elementary Current Systems (SECS) into a Python computational pipeline; developed tools for analyzing magnetometer measurements along the eastern seaboard of the United States.",
-          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging.",
-          "materials": {
-            "pending": [
-              "Approved research plots, reconstruction outputs and any shareable source code"
-            ]
-          }
+          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging."
         }
       ]
     },
     {
       "id": "projects",
       "title": "Computational projects",
-      "summary": "Mathematical modeling, numerical simulation, and scientific visualization, including a Meritorious SCUDEM competition submission.",
+      "summary": "Numerical mechanics and mathematical modeling, with interactive physics demonstrations, benchmark figures, and downloadable Python and MATLAB source.",
       "details": [
         {
-          "title": "Optimization of Spider Monkey Foraging Strategies Using Differential Equations",
-          "meta": "SCUDEM Mathematical Modeling Competition, COMAP · Oct–Nov 2026 · Meritorious distinction",
-          "description": "Collaborated on a model of two spider monkeys foraging under distance and communication constraints, including truthful signaling and deception. Incorporated probability theory and scientific literature into the model, derived an uncoupled ordinary differential equation, and performed numerical analysis in MATLAB. Contributed to the final submission and a ten-minute team presentation.",
-          "additional": "The team modeled how distance, communication, and the accuracy of information affect cooperative foraging. The MATLAB analysis supported the differential-equation model and the competition presentation.",
+          "title": "SCUDEM XI 2026 · Group Dynamics in Foraging",
+          "meta": "COMAP · Problem B · Oct–Nov 2026 · Meritorious distinction · SCUDEM team",
+          "description": "Our team studied how separation and the accuracy and detail of shared information affect cooperative foraging. I contributed to the scalar differential-equation model and MATLAB numerical analysis.",
+          "additional": "Each animal’s core range is represented by a circular area. Their physical overlap is the intersection of two disks; the model separately uses normalized separation r and the cubic communication factor C(r) = (1 − r)r², which peaks at r = 2/3. The scalar knowledge fraction S(t) satisfies dS/dt = A(1 − S) − BS, with A = λ + βaC(r)d and B = γ + μ(1 − a)C(r)d. Its equilibrium is S* = A/(A + B). Relative to no communication, it improves precisely when accuracy a > λμ/(γβ + λμ), for nonzero communication. With the illustrative parameters used here that threshold is 0.50. The values are not fitted field data.",
           "materials": {
-            "pending": [
-              "Final MATLAB scripts and numerical figures",
-              "Team presentation and supporting documentation"
+            "note": "SCUDEM team project; revised model-aligned plotting scripts and web figures, not verified exact copies of the submitted files. Figures are rendered from the same equations as the downloadable MATLAB scripts.",
+            "links": [
+              {
+                "label": "Submitted team presentation",
+                "href": "https://youtu.be/4Egna2Ifr7k",
+                "type": "Video"
+              }
+            ],
+            "figures": [
+              {
+                "src": "/projects/scudem/figures/01_knowledge_dynamics.png",
+                "alt": "Three knowledge fractions converge to the same equilibrium of approximately 0.771",
+                "caption": "Knowledge dynamics under three initial conditions. All converge to the same stable equilibrium.",
+                "download": "/projects/scudem/matlab/knowledge_dynamics.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/02_separation_comparison.png",
+                "alt": "Cubic communication peaks at two thirds and quadratic comparison peaks at one half",
+                "caption": "Cubic versus quadratic communication: spatial optima depend on the model assumptions.",
+                "download": "/projects/scudem/matlab/separation_comparison.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/03_accuracy_heatmap.png",
+                "alt": "Heatmap of stable knowledge across separation and message accuracy",
+                "caption": "Equilibrium knowledge across separation and accuracy. The horizontal line marks the beneficial-communication threshold; the vertical line marks maximum cubic communication.",
+                "download": "/projects/scudem/matlab/accuracy_heatmap.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/04_detail_sensitivity.png",
+                "alt": "Equilibrium knowledge rises, stays constant, or falls with detail depending on accuracy",
+                "caption": "At fixed separation, increasing detail may help or harm depending on accuracy. At the threshold, detail leaves equilibrium unchanged.",
+                "download": "/projects/scudem/matlab/detail_sensitivity.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/05_equilibrium_vs_accuracy.png",
+                "alt": "Equilibrium knowledge crosses the no-communication baseline at accuracy 0.5",
+                "caption": "For these parameters, communication improves equilibrium only above accuracy 0.50.",
+                "download": "/projects/scudem/matlab/equilibrium_vs_accuracy.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              }
             ]
           }
         },
         {
           "title": "Orbital mechanics and N-body dynamics",
-          "description": "A self-directed orbital mechanics project built from Newtonian gravitational dynamics, beginning with the two-body problem and designed to extend to three-dimensional and generalized N-body systems.",
+          "description": "Independent numerical study of gravitational N-body dynamics using softened Newtonian forces. The original Python project includes Velocity Verlet, RK4, implicit Euler and Gragg–Bulirsch–Stoer (GBS) methods, with numerical experiments on energy, momentum, convergence and reversibility.",
           "meta": "Independent project · Python / Jupyter",
-          "additional": "The available notebook contains early gravitational calculations and Phase 1 planning. The full interactive N-body demonstration is still planned.",
+          "additional": "The browser demonstration evolves three-dimensional state using pairwise softened acceleration and kick–drift–kick Velocity Verlet (G = 1, ε = 1), shown as a planar projection. The initial conditions are illustrative; the figures below are separate results from the supplied original Python benchmark experiments, not generated by this browser demo.",
           "materials": {
             "links": [
               {
-                "label": "Project repository",
+                "label": "Run N-body simulation",
+                "href": "#simulations",
+                "simulation": "nbody",
+                "type": "Interactive browser demo"
+              },
+              {
+                "label": "Original Python source (all methods)",
+                "href": "/projects/nbody/python-source.zip",
+                "download": true,
+                "type": "ZIP"
+              },
+              {
+                "label": "Velocity Verlet implementation",
+                "href": "/projects/nbody/source/bodies_velocity_verlet.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Canonical N-body core",
+                "href": "/projects/nbody/source/nbody_core.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Benchmark driver",
+                "href": "/projects/nbody/source/Error.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Historical project repository",
                 "href": "https://github.com/ShaneGilbertie/orbital-mechanics-simulator",
-                "type": "GitHub"
+                "type": "GitHub · earlier development"
+              }
+            ],
+            "figureHeading": "Original Python validation and benchmark figures",
+            "figures": [
+              {
+                "src": "/projects/nbody/figures/e1_2_invariants.png",
+                "alt": "Conservation diagnostics for the N-body benchmark",
+                "caption": "Conservation diagnostics from the original invariant benchmark."
               },
               {
-                "label": "Jupyter notebook",
-                "href": "https://github.com/ShaneGilbertie/orbital-mechanics-simulator/blob/master/notebooks/orbit.ipynb",
-                "type": "Python / Jupyter"
+                "src": "/projects/nbody/figures/e1_2_reversibility.png",
+                "alt": "N-body time reversibility experiment",
+                "caption": "Time-reversibility diagnostics from the original Python experiment."
               },
               {
-                "label": "Project overview",
-                "href": "https://github.com/ShaneGilbertie/orbital-mechanics-simulator/blob/master/README-Orbital-Mechanics.md",
-                "type": "Documentation"
+                "src": "/projects/nbody/figures/e3_modified_midpoint_convergence.png",
+                "alt": "Modified midpoint convergence",
+                "caption": "Modified midpoint convergence study."
+              },
+              {
+                "src": "/projects/nbody/figures/e5_energy_histories.png",
+                "alt": "Energy histories of numerical methods",
+                "caption": "Energy histories comparing numerical methods."
+              },
+              {
+                "src": "/projects/nbody/figures/e6_0_encounter_timeline.png",
+                "alt": "Encounter timeline from numerical experiment",
+                "caption": "Close-encounter timeline."
+              },
+              {
+                "src": "/projects/nbody/figures/e6_error_vs_work.png",
+                "alt": "Numerical error versus computational work",
+                "caption": "Error versus work comparison."
+              },
+              {
+                "src": "/projects/nbody/figures/energy_comparison_three_methods.png",
+                "alt": "Energy comparison for three numerical methods",
+                "caption": "Energy comparison across three numerical methods."
+              },
+              {
+                "src": "/projects/nbody/figures/rk4_convergence_comparison.png",
+                "alt": "RK4 convergence comparison",
+                "caption": "RK4 convergence comparison."
               }
             ]
           }
         },
         {
           "title": "N-pendulum dynamics",
-          "description": "Interactive demonstration planned; source implementation and scientific details to be reviewed.",
+          "description": "A generalized planar chain of n point masses connected by rigid massless rods, with frictionless joints and no damping. Each absolute angle is measured from the downward vertical. The model derives the equations from kinetic and gravitational potential energy through Euler–Lagrange equations.",
           "materials": {
-            "pending": [
-              "Source implementation, derivation and simulation output"
+            "links": [
+              {
+                "label": "Run N-pendulum simulation",
+                "href": "#simulations",
+                "simulation": "pendulum",
+                "type": "Interactive browser demo"
+              },
+              {
+                "label": "Original Python source and tests",
+                "href": "/projects/pendulum/python-source.zip",
+                "download": true,
+                "type": "ZIP"
+              },
+              {
+                "label": "Lagrangian model implementation",
+                "href": "/projects/pendulum/source/pendulum/model.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Adaptive integrator",
+                "href": "/projects/pendulum/source/pendulum/integrator.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Desktop application entry point",
+                "href": "/projects/pendulum/source/main.py",
+                "download": true,
+                "type": "Python"
+              }
             ]
-          }
-        },
-        {
-          "title": "MATLAB visualizations",
-          "description": "Selected visualizations to be added after reviewing the original code.",
-          "materials": {
-            "pending": [
-              "Original MATLAB scripts and generated figures"
-            ]
-          }
+          },
+          "meta": "Independent mechanics project · Python / Lagrangian mechanics",
+          "additional": "Using cumulative mass Mᵢ = Σₖ₌ᵢⁿ mₖ, the acceleration matrix has entries Aᵢⱼ = Mₘₐₓ₍ᵢ,ⱼ₎ ℓᵢℓⱼ cos(θᵢ − θⱼ). The velocity and gravity terms are assembled separately, giving A(θ)θ̈ + V(θ,θ̇) + G(θ) = 0. The original Python solver uses adaptive DOP853; the browser directly solves the matrix at every fixed-step RK4 stage. The model allows arbitrary n, while the responsive browser demo limits n to eight."
         }
       ]
     },

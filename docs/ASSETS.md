@@ -7,11 +7,11 @@ Gather gradually with Shane. Do not publish unreviewed CV details, private infor
 - [x] Education, GPA and expected graduation details from owner-supplied CV.
 - [x] Downloadable original CV PDF with owner-approved email; academic email, GitHub and LinkedIn.
 - [x] Research titles, advisor, dates, statuses and summaries from CV; final review before deployment.
-- [ ] Presentations, posters, reports and approved public research plots.
+- [ ] Other approved presentations, posters and reports. Ionospheric research assets and electromagnetic-wave visualization intentionally excluded.
 - [x] Awards, honors, organizations and leadership from CV; review before deployment.
-- [ ] Final SCUDEM MATLAB scripts, plots and shareable team materials; the available modeling conversation is not a final submission.
-- [x] Public orbital mechanics repository, overview and notebook linked; full browser N-body simulation still pending.
-- [ ] N-pendulum and selected MATLAB source code; original outputs for comparison.
+- [x] SCUDEM team-approved five revised MATLAB plotting scripts, matched web figures, and final team video link. Versions are final-model-aligned, not verified original submission artifacts.
+- [x] N-body browser demo, original Python source, and eight original validation plots. Historical public repository remains linked.
+- [x] N-pendulum browser demo, original Python source and tests.
 - [x] Original prerendered 3D particle collision and electromagnetic-induction clips; review with Shane before publication. See SCIENTIFIC_MEDIA.md for assumptions and reproduction.
 - [ ] Scientific gallery images, captions, sources, licenses and credits.
 

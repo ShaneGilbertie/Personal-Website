@@ -5,14 +5,16 @@ const local=(href:string)=>href.startsWith('/')?base+href:href;
 ---
 {materials && <div class="project-materials">
   {(materials.links?.length || materials.figures?.length || materials.code?.length) ? <h4>Project materials</h4> : null}
+  {materials.note && <p class="material-note">{materials.note}</p>}
+  {materials.links?.length > 0 && <ul class="material-links">
+    {materials.links.map(link => <li><a href={local(link.href)} download={link.download || undefined} data-open-simulation={link.simulation || undefined}>{link.label}{link.href.startsWith('https://')?' ↗':''}</a>{link.type && <span>{link.type}</span>}</li>)}
+  </ul>}
+  {materials.figureHeading && <h4 class="figure-heading">{materials.figureHeading}</h4>}
   {materials.figures?.length > 0 && <div class="project-figures">
     {materials.figures.map(figure => (
-      <figure><a href={local(figure.src)}><img src={local(figure.src)} alt={figure.alt} loading="lazy" decoding="async" /></a><figcaption>{figure.caption}</figcaption></figure>
+      <figure><a href={local(figure.src)}><img src={local(figure.src)} alt={figure.alt} loading="lazy" decoding="async" /></a><figcaption>{figure.caption}{figure.download && <><br/><a href={local(figure.download)} download>{figure.downloadLabel || "Download source"}</a></>}</figcaption></figure>
     ))}
   </div>}
-  {materials.links?.length > 0 && <ul class="material-links">
-    {materials.links.map(link => <li><a href={local(link.href)} download={link.download || undefined}>{link.label}{link.href.startsWith('https://')?' ↗':''}</a>{link.type && <span>{link.type}</span>}</li>)}
-  </ul>}
   {materials.code?.length > 0 && materials.code.map(file => (
     <details class="project-code"><summary>{file.label}</summary><pre><code>{file.source}</code></pre>{file.href && <a href={local(file.href)} download>Download source file</a>}</details>
   ))}
