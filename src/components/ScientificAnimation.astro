@@ -1,0 +1,55 @@
+---
+interface Props {
+  kind: 'particle-collision' | 'electromagnetic-induction';
+  title: string;
+  description: string;
+}
+const { kind, title, description } = Astro.props;
+const assets = import.meta.env.BASE_URL.replace(/\/$/, '') + '/animations/';
+---
+<figure class:list={['scientific-animation', kind]}>
+  <video
+    class="scientific-video"
+    controls
+    muted
+    playsinline
+    loop
+    preload="metadata"
+    poster={assets + kind + '.webp'}
+    aria-label={title}
+    aria-describedby={kind + '-description'}
+  >
+    <source src={assets + kind + '.mp4'} type="video/mp4" />
+    Your browser does not support embedded video.
+  </video>
+  <figcaption class="frame" id={kind + '-description'}>
+    <span>{title}</span>
+    <span>{description}</span>
+  </figcaption>
+</figure>
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = document.querySelectorAll<HTMLVideoElement>('.scientific-video');
+  const started = new WeakSet<HTMLVideoElement>();
+  const pausedOffscreen = new WeakSet<HTMLVideoElement>();
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target as HTMLVideoElement;
+      if (entry.isIntersecting) {
+        if (!preference.matches && (!started.has(video) || pausedOffscreen.has(video))) {
+          started.add(video);
+          pausedOffscreen.delete(video);
+          video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+        }
+      } else if (!video.paused) {
+        pausedOffscreen.add(video);
+        video.pause();
+      }
+    }
+  }, { threshold: .15 });
+  videos.forEach(video => observer.observe(video));
+  preference.addEventListener('change', () => {
+    if (preference.matches) videos.forEach(video => video.pause());
+  });
+</script>

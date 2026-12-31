@@ -65,3 +65,20 @@ h1 span { color:var(--warm); }
 }
 @media(max-width:420px) { .frame { width:calc(100% - 2rem); } .nav-links { gap:.65rem; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* The original palette, typography and spacing are unchanged. The films are
+   self-contained, full-bleed scientific panels in both color themes. */
+.scientific-animation { margin:0; width:100%; }
+.scientific-video {
+  display:block; width:100%; aspect-ratio:2/1; max-height:58vh;
+  object-fit:cover; background:#0f0d14;
+}
+.scientific-animation figcaption {
+  display:flex; justify-content:space-between; gap:.75rem 1.5rem;
+  flex-wrap:wrap; padding-block:.65rem; font-size:.8rem; color:var(--muted);
+}
+.scientific-animation figcaption span:first-child { color:var(--ink); font-weight:550; }
+.electromagnetic-induction { border-top:1px solid var(--line); }
+@media(max-width:600px) {
+  .scientific-animation figcaption { gap:.25rem; flex-direction:column; }
+}
