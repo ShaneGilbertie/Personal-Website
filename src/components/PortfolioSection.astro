@@ -1,26 +1,48 @@
 ---
 import ProjectMaterials from './ProjectMaterials.astro';
 const { section } = Astro.props;
+const grouped = section.id === 'research' || section.id === 'projects';
 ---
-<section id={section.id} class="portfolio-section" aria-labelledby={section.id + '-heading'}>
+<section id={section.id} class:list={['portfolio-section',{'portfolio-grouped':grouped}]} aria-labelledby={section.id + '-heading'}>
   <div class="section-intro">
     <h2 id={section.id + '-heading'}>{section.title}</h2>
     <p>{section.summary}</p>
   </div>
-  <details class="section-details">
-    <summary>Explore <span aria-hidden="true">+</span></summary>
-    <div class="detail-content">
-      {section.details.length ? section.details.map(item => (
-        <article>
-          <h3>{item.title}</h3>
-          {item.meta && <p class="item-meta">{item.meta}</p>}
-          <p>{item.description}</p>
-          {item.additional && <p>{item.additional}</p>}
-          {item.materials && <ProjectMaterials materials={item.materials} /> }
-        </article>
-      )) : <p class="muted">Content to be added and reviewed with Shane.</p>}
-      <slot />
+  {grouped ? (
+    <div class="project-accordion">
+      {section.details.map(item => (
+        <details class="project-entry" id={item.id}>
+          <summary>
+            <div class="project-entry-label">
+              <h3>{item.title}</h3>
+              {item.meta && <p class="item-meta">{item.meta}</p>}
+            </div>
+            <span class="project-entry-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="detail-content project-entry-content">
+            <p>{item.description}</p>
+            {item.additional && <p>{item.additional}</p>}
+            {item.materials && <ProjectMaterials materials={item.materials} />}
+          </div>
+        </details>
+      ))}
     </div>
-  </details>
+  ) : (
+    <details class="section-details">
+      <summary>Explore <span aria-hidden="true">+</span></summary>
+      <div class="detail-content">
+        {section.details.length ? section.details.map(item => (
+          <article>
+            <h3>{item.title}</h3>
+            {item.meta && <p class="item-meta">{item.meta}</p>}
+            <p>{item.description}</p>
+            {item.additional && <p>{item.additional}</p>}
+            {item.materials && <ProjectMaterials materials={item.materials} />}
+          </article>
+        )) : <p class="muted">Content to be added and reviewed with Shane.</p>}
+        <slot />
+      </div>
+    </details>
+  )}
   <slot name="below" />
 </section>

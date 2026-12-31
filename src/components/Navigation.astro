@@ -1,42 +1,89 @@
 ---
+import profile from '../content/profile.json';
 const { name } = Astro.props;
-const menus = [
-  {title:'About', links:[['Biography & education','#about']]},
-  {title:'Research', links:[['Research overview','#research'],['Computational projects','#projects'],['Interactive simulations','#simulations']]},
-  {title:'Academic', links:[['Academic work','#academic'],['Recognition & leadership','#recognition']]},
-];
+const groupSections = profile.sections.filter(section => section.id === 'research' || section.id === 'projects');
 ---
 <header class="site-header">
   <nav class="nav frame" aria-label="Primary navigation">
     <a class="wordmark" href="#top">{name}</a>
     <div class="nav-links">
-      {menus.map(menu => (
-        <details class="nav-menu">
-          <summary>{menu.title}<span aria-hidden="true">⌄</span></summary>
-          <div class="dropdown">{menu.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
-        </details>
-      ))}
+      <details class="nav-menu">
+        <summary>About<span aria-hidden="true">⌄</span></summary>
+        <div class="dropdown"><a href="#about">Biography & education</a></div>
+      </details>
+      <details class="nav-menu nav-research-menu">
+        <summary>Research & projects<span aria-hidden="true">⌄</span></summary>
+        <div class="dropdown nav-group-dropdown">
+          {groupSections.map(section => (
+            <details class="nav-submenu">
+              <summary>{section.id === 'research' ? 'Research' : 'Computational projects'}<span aria-hidden="true">⌄</span></summary>
+              <div class="nav-submenu-links">
+                <a class="nav-overview" href={'#'+section.id}>View all {section.id === 'research' ? 'research' : 'projects'}</a>
+                {section.details.map(item => <a href={'#'+item.id} data-project-nav>{item.navTitle || item.title}</a>)}
+              </div>
+            </details>
+          ))}
+          <a class="nav-sim-link" href="#simulations">Interactive simulations</a>
+        </div>
+      </details>
+      <details class="nav-menu">
+        <summary>Academic<span aria-hidden="true">⌄</span></summary>
+        <div class="dropdown"><a href="#academic">Academic work</a><a href="#recognition">Recognition & leadership</a></div>
+      </details>
       <a href="#contact">CV & contact</a>
     </div>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Theme</button>
   </nav>
 </header>
 <script>
+  import { revealProjectHash } from '../navigation/project-links.js';
   const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-menu'));
+  const submenus = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-submenu'));
+  const closeMenu = (menu: HTMLDetailsElement) => {
+    menu.open = false;
+    menu.querySelectorAll<HTMLDetailsElement>('.nav-submenu').forEach(sub => sub.open = false);
+  };
   menus.forEach(menu => {
     menu.addEventListener('toggle', () => {
-      if (menu.open) menus.filter(other => other !== menu).forEach(other => { other.open = false; });
+      if (menu.open) menus.filter(other => other !== menu).forEach(closeMenu);
+      else menu.querySelectorAll<HTMLDetailsElement>('.nav-submenu').forEach(sub => sub.open = false);
     });
     menu.addEventListener('click', event => {
-      if (event.target instanceof HTMLAnchorElement) menu.open = false;
+      const target = event.target instanceof Element ? event.target.closest('a') : null;
+      if (target instanceof HTMLAnchorElement) {
+        revealProjectHash(target.hash, document);
+        closeMenu(menu);
+      }
     });
   });
+  submenus.forEach(sub => sub.addEventListener('toggle', () => {
+    if (sub.open) submenus.filter(other => other !== sub).forEach(other => other.open = false);
+  }));
   document.addEventListener('click', event => {
-    if (event.target instanceof Element && !event.target.closest('.nav-menu')) menus.forEach(menu => { menu.open = false; });
+    if (event.target instanceof Element && !event.target.closest('.nav-menu')) menus.forEach(closeMenu);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+    if (event.key !== 'Escape') return;
+    const active = document.activeElement;
+    const sub = active instanceof Element ? active.closest<HTMLDetailsElement>('.nav-submenu[open]') : null;
+    if (sub) {
+      sub.open = false;
+      sub.querySelector('summary')?.focus();
+    } else {
+      menus.forEach(menu => {
+        if (menu.open) {
+          closeMenu(menu);
+          menu.querySelector('summary')?.focus();
+        }
+      });
+    }
   });
+  const revealLocation = () => {
+    const entry = revealProjectHash(location.hash, document);
+    if (entry) requestAnimationFrame(() => entry.scrollIntoView({block:'start',behavior:'instant'}));
+  };
+  window.addEventListener('hashchange', revealLocation);
+  revealLocation();
   const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
   const root = document.documentElement;
   function applyTheme(theme: string) {

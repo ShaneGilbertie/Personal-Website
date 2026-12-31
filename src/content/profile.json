@@ -37,13 +37,17 @@
         {
           "title": "Undergraduate Research on the Sine-Gordon Equation",
           "meta": "Florida Institute of Technology · Spring 2027 · Planned",
-          "description": "Planned undergraduate mathematics research through the Spring 2027 Undergraduate Research course, focusing on the sine-Gordon equation. Specific research questions, methods, and scope are to be determined."
+          "description": "Planned undergraduate mathematics research through the Spring 2027 Undergraduate Research course, focusing on the sine-Gordon equation. Specific research questions, methods, and scope are to be determined.",
+          "id": "research-sine-gordon",
+          "navTitle": "Sine-Gordon equation"
         },
         {
           "title": "Inverse Beamforming for Ionospheric Electromagnetic Reconstruction",
           "meta": "Florida Institute of Technology · Jan–Aug 2026 · Supervisor: Dr. Paul Martin",
           "description": "Investigated whether inverse beamforming methods adapted from acoustics could support ionospheric electromagnetic reconstruction and imaging. Helped identify, adapt, and integrate physical equations based on Spherical Elementary Current Systems (SECS) into a Python computational pipeline; developed tools for analyzing magnetometer measurements along the eastern seaboard of the United States.",
-          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging."
+          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging.",
+          "id": "research-ionospheric",
+          "navTitle": "Ionospheric inverse beamforming"
         }
       ]
     },
@@ -103,7 +107,9 @@
                 "downloadLabel": "Download MATLAB script (.m)"
               }
             ]
-          }
+          },
+          "id": "project-scudem",
+          "navTitle": "SCUDEM · Group Dynamics in Foraging"
         },
         {
           "title": "Orbital mechanics and N-body dynamics",
@@ -191,7 +197,9 @@
                 "caption": "RK4 convergence comparison."
               }
             ]
-          }
+          },
+          "id": "project-nbody",
+          "navTitle": "N-body dynamics"
         },
         {
           "title": "N-pendulum dynamics",
@@ -231,7 +239,9 @@
             ]
           },
           "meta": "Independent mechanics project · Python / Lagrangian mechanics",
-          "additional": "Using cumulative mass Mᵢ = Σₖ₌ᵢⁿ mₖ, the acceleration matrix has entries Aᵢⱼ = Mₘₐₓ₍ᵢ,ⱼ₎ ℓᵢℓⱼ cos(θᵢ − θⱼ). The velocity and gravity terms are assembled separately, giving A(θ)θ̈ + V(θ,θ̇) + G(θ) = 0. The original Python solver uses adaptive DOP853; the browser directly solves the matrix at every fixed-step RK4 stage. The model allows arbitrary n, while the responsive browser demo limits n to eight."
+          "additional": "Using cumulative mass Mᵢ = Σₖ₌ᵢⁿ mₖ, the acceleration matrix has entries Aᵢⱼ = Mₘₐₓ₍ᵢ,ⱼ₎ ℓᵢℓⱼ cos(θᵢ − θⱼ). The velocity and gravity terms are assembled separately, giving A(θ)θ̈ + V(θ,θ̇) + G(θ) = 0. The original Python solver uses adaptive DOP853; the browser directly solves the matrix at every fixed-step RK4 stage. The model allows arbitrary n, while the responsive browser demo limits n to eight.",
+          "id": "project-npendulum",
+          "navTitle": "N-pendulum dynamics"
         }
       ]
     },

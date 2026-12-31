@@ -187,3 +187,38 @@ h1 span { color:var(--warm); }
 .project-figures img { max-height:none; height:auto; border:0; }
 .project-figures figcaption { line-height:1.5; padding:.35rem .15rem; }
 .project-figures figcaption a { display:inline-block; margin-top:.25rem; font-weight:550; }
+
+/* Independent project accordions leave every title visible in the compact view. */
+.portfolio-grouped { grid-template-columns:1fr; gap:1.15rem; }
+.project-accordion { display:grid; gap:.55rem; min-width:0; }
+.project-entry { border:1px solid var(--line); border-radius:4px; min-width:0; scroll-margin-top:.75rem; }
+.project-entry > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; cursor:pointer; padding:.85rem 1rem; }
+.project-entry > summary:hover { background:var(--surface); }
+.project-entry[open] > summary { border-bottom:1px solid var(--line); background:var(--surface); }
+.project-entry-label { min-width:0; }
+.project-entry-label h3 { font-size:1rem; font-weight:600; margin:0; line-height:1.35; }
+.project-entry-label .item-meta { color:var(--warm); font-size:.76rem; font-weight:550; margin:.3rem 0 0; line-height:1.45; }
+.project-entry-icon { flex:0 0 auto; color:var(--accent); font-size:1.3rem; line-height:1; }
+.project-entry[open] > summary .project-entry-icon { transform:rotate(45deg); }
+.project-entry-content { padding:.85rem 1rem 1rem; }
+.project-entry-content > p { max-width:100ch; }
+.project-entry:target { border-color:var(--accent); }
+
+/* Nested navigation uses native details so keyboard and touch work the same way. */
+.nav-group-dropdown { width:22rem; max-width:calc(100vw - 2rem); max-height:65vh; overflow-y:auto; gap:.25rem; }
+.nav-submenu { border-bottom:1px solid var(--line); }
+.nav-submenu > summary { font-weight:600; padding:.45rem .35rem; }
+.nav-submenu[open] > summary { color:var(--accent); }
+.nav-submenu[open] > summary > span { transform:rotate(180deg); }
+.nav-submenu-links { display:grid; gap:.15rem; margin:0 0 .5rem .6rem; padding-left:.65rem; border-left:1px solid var(--line); }
+.nav-submenu-links a { padding:.4rem .4rem; line-height:1.35; overflow-wrap:anywhere; }
+.nav-submenu-links .nav-overview { font-size:.79rem; color:var(--muted); }
+.nav-sim-link { padding:.45rem .35rem; }
+@media(max-width:820px) {
+  .nav-links { position:relative; }
+  .nav-menu { position:static; }
+  .nav-menu .dropdown, .nav-menu:last-of-type .dropdown { left:0; right:auto; top:calc(100% + .55rem); max-width:100%; max-height:60vh; overflow-y:auto; }
+  .nav-group-dropdown { width:min(22rem,100%); }
+  .project-entry > summary { padding:.75rem .8rem; }
+  .project-entry-content { padding:.75rem .8rem; }
+}
