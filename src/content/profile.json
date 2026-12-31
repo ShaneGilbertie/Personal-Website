@@ -1,0 +1,15 @@
+{
+  "name": "Shane Gilbertie",
+  "discipline": "Physics & Applied Mathematics",
+  "institution": "Florida Institute of Technology",
+  "intro": "Exploring physical systems through mathematical modeling, scientific computing, and research.",
+  "github": "https://github.com/ShaneGilbertie",
+  "sections": [
+    {"id":"about","title":"About","summary":"My academic background, education, and scientific interests.","details":[]},
+    {"id":"research","title":"Research","summary":"Current and previous research in physics and applied mathematics.","details":[]},
+    {"id":"projects","title":"Computational projects","summary":"Independent scientific investigations and interactive numerical demonstrations.","details":[{"title":"N-body gravitational dynamics","description":"Planned interactive demonstration; source implementation and scientific details to be reviewed."},{"title":"N-pendulum dynamics","description":"Planned interactive demonstration; source implementation and scientific details to be reviewed."},{"title":"MATLAB projects","description":"Selected visualizations to be added after reviewing the original code."}]},
+    {"id":"academic","title":"Academic work","summary":"Presentations, technical projects, and selected coursework.","details":[]},
+    {"id":"recognition","title":"Recognition & leadership","summary":"Academic achievements and scientific involvement.","details":[]},
+    {"id":"contact","title":"CV & contact","summary":"Professional links and curriculum vitae.","details":[]}
+  ]
+}

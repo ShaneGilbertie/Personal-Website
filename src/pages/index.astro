@@ -1,0 +1,49 @@
+---
+import Navigation from '../components/Navigation.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import profile from '../content/profile.json';
+import '../styles/site.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Shane Gilbertie — physics and applied mathematics academic portfolio." />
+  <title>Shane Gilbertie | Physics & Applied Mathematics</title>
+  <script is:inline>
+    try {
+      const saved = localStorage.getItem('site-theme');
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Navigation name={profile.name} />
+  <main id="main">
+    <section class="hero frame" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="institution">{profile.institution}</p>
+        <h1 id="name">Shane<br/>Gilbertie<span>.</span></h1>
+        <p class="discipline">{profile.discipline}</p>
+        <p class="bio">{profile.intro}</p>
+        <div class="hero-actions"><a class="primary-link" href="#research">Explore research <span aria-hidden="true">↘</span></a><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="portrait-placeholder" role="img" aria-label="Professional portrait not yet provided">
+        <span>Portrait to be added</span>
+      </div>
+    </section>
+    <div class="spectrum frame" aria-hidden="true"></div>
+    <div class="portfolio frame">
+      {profile.sections.map(section => <PortfolioSection section={section}>
+        {section.id === 'contact' && <a href={profile.github}>GitHub profile ↗</a>}
+      </PortfolioSection>)}
+    </div>
+  </main>
+  <footer class="site-footer frame">
+    <span>Shane Gilbertie</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

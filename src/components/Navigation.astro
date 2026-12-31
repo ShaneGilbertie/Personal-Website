@@ -1,0 +1,52 @@
+---
+const { name } = Astro.props;
+const menus = [
+  {title:'About', links:[['Biography & education','#about']]},
+  {title:'Research', links:[['Research overview','#research'],['Computational projects','#projects']]},
+  {title:'Academic', links:[['Academic work','#academic'],['Recognition & leadership','#recognition']]},
+];
+---
+<header class="site-header">
+  <nav class="nav frame" aria-label="Primary navigation">
+    <a class="wordmark" href="#top">{name}</a>
+    <div class="nav-links">
+      {menus.map(menu => (
+        <details class="nav-menu">
+          <summary>{menu.title}<span aria-hidden="true">⌄</span></summary>
+          <div class="dropdown">{menu.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+        </details>
+      ))}
+      <a href="#contact">CV & contact</a>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Theme</button>
+  </nav>
+</header>
+<script>
+  const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-menu'));
+  menus.forEach(menu => {
+    menu.addEventListener('toggle', () => {
+      if (menu.open) menus.filter(other => other !== menu).forEach(other => { other.open = false; });
+    });
+    menu.addEventListener('click', event => {
+      if (event.target instanceof HTMLAnchorElement) menu.open = false;
+    });
+  });
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && !event.target.closest('.nav-menu')) menus.forEach(menu => { menu.open = false; });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+  });
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  const root = document.documentElement;
+  function applyTheme(theme: string) {
+    root.dataset.theme = theme;
+    if (button) button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  button?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('site-theme', next); } catch {}
+  });
+</script>
