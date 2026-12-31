@@ -42,7 +42,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
     <div class="spectrum frame" aria-hidden="true"></div>
     <div class="portfolio frame">
       {profile.sections.map(section => <PortfolioSection section={section}>
-        <Fragment slot="below">{section.id === 'about' && <AcademicTimeline timeline={profile.timeline} />}</Fragment>
+        <Fragment slot="timeline">{section.id === 'about' && <AcademicTimeline timeline={profile.timeline} />}</Fragment>
         {section.id === 'contact' && <div class="contact-links">
           <a href={base+profile.cv} download>Download CV (PDF)</a>
           <a href={'mailto:'+profile.academicEmail}>University email</a>

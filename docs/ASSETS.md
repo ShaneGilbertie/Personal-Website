@@ -7,6 +7,7 @@ Gather gradually with Shane. Do not publish unreviewed CV details, private infor
 - [x] Education, GPA and expected graduation details from owner-supplied CV.
 - [x] Downloadable original CV PDF with owner-approved email; academic email, GitHub and LinkedIn.
 - [x] Research titles, advisor, dates, statuses and summaries from CV; final review before deployment.
+- [x] Owner-provided Lie theory presentation (PDF).
 - [ ] Other approved presentations, posters and reports. Ionospheric research assets and electromagnetic-wave visualization intentionally excluded.
 - [x] Awards, honors, organizations and leadership from CV; review before deployment.
 - [x] SCUDEM team-approved five revised MATLAB plotting scripts, matched web figures, and final team video link. Versions are final-model-aligned, not verified original submission artifacts.

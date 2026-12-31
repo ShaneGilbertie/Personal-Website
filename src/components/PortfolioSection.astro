@@ -29,7 +29,7 @@ const grouped = section.id === 'research' || section.id === 'projects';
     </div>
   ) : (
     <details class="section-details">
-      <summary>Explore <span aria-hidden="true">+</span></summary>
+      <summary>{section.id === 'about' ? 'Biography, education & timeline' : 'Explore'} <span aria-hidden="true">+</span></summary>
       <div class="detail-content">
         {section.details.length ? section.details.map(item => (
           <article>
@@ -41,6 +41,7 @@ const grouped = section.id === 'research' || section.id === 'projects';
           </article>
         )) : <p class="muted">Content to be added and reviewed with Shane.</p>}
         <slot />
+        <slot name="timeline" />
       </div>
     </details>
   )}

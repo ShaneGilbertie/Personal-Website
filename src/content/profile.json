@@ -10,7 +10,7 @@
   "sections": [
     {
       "id": "about",
-      "title": "About",
+      "title": "About me",
       "summary": "Physics and applied mathematics undergraduate at Florida Tech, with interests in electromagnetic systems, mathematical modeling, and scientific computation.",
       "details": [
         {
@@ -32,12 +32,12 @@
     {
       "id": "research",
       "title": "Research",
-      "summary": "Undergraduate research in ionospheric electromagnetic reconstruction and planned mathematical research on the sine-Gordon equation.",
+      "summary": "Undergraduate research in mathematical physics, including current work on the sine-Gordon equation and previous ionospheric electromagnetic reconstruction.",
       "details": [
         {
           "title": "Undergraduate Research on the Sine-Gordon Equation",
-          "meta": "Florida Institute of Technology · Spring 2027 · Planned",
-          "description": "Planned undergraduate mathematics research through the Spring 2027 Undergraduate Research course, focusing on the sine-Gordon equation. Specific research questions, methods, and scope are to be determined.",
+          "meta": "Florida Institute of Technology · Spring 2027–Present",
+          "description": "Current undergraduate mathematics research focusing on the sine-Gordon equation through the Spring 2027 Undergraduate Research course. Specific questions, methods, and scope are developing.",
           "id": "research-sine-gordon",
           "navTitle": "Sine-Gordon equation"
         },
@@ -253,7 +253,22 @@
         {
           "title": "Lie Theory and Lie Algebras: Applications to Physics",
           "meta": "MTH 4051 Abstract Algebra · Florida Institute of Technology · Dec 2026",
-          "description": "Scheduled 25-minute academic presentation on Lie theory and Lie algebras with applications to physics."
+          "description": "Academic presentation materials on Lie theory and Lie algebras with applications to physics. The slides are titled “Lie Theory: From Groups to Infinitesimal Symmetry.”",
+          "materials": {
+            "links": [
+              {
+                "label": "View presentation (PDF)",
+                "href": "/documents/Lie_Theory_Shane_Gilbertie.pdf",
+                "type": "16-slide presentation"
+              },
+              {
+                "label": "Download slides",
+                "href": "/documents/Lie_Theory_Shane_Gilbertie.pdf",
+                "type": "PDF",
+                "download": true
+              }
+            ]
+          }
         },
         {
           "title": "APS Global Physics Summit",
@@ -354,12 +369,17 @@
     },
     {
       "phase": "Present",
-      "period": "Current academic work",
+      "period": "2027–Present",
       "events": [
         {
-          "date": "Ongoing",
+          "date": "2027–Present",
           "title": "Florida Tech",
           "description": "Physics and Applied Mathematics double major"
+        },
+        {
+          "date": "Spring 2027–Present",
+          "title": "Sine-Gordon equation",
+          "description": "Undergraduate mathematics research"
         },
         {
           "date": "2026–Present",
@@ -377,11 +397,6 @@
       "phase": "Future",
       "period": "Planned / expected",
       "events": [
-        {
-          "date": "Spring 2027",
-          "title": "Sine-Gordon equation",
-          "description": "Planned undergraduate mathematics research"
-        },
         {
           "date": "May 2029",
           "title": "Bachelor’s degree",
