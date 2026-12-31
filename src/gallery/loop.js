@@ -4,14 +4,15 @@ export function normalizeOffset(offset, cycle) {
   return ((offset % cycle) + cycle) % cycle;
 }
 
-// Snap to the adjacent card; from the first card, moving backward starts at
-// the equivalent position in the repeated set so the transition is seamless.
+// Constant-speed movement uses elapsed wall time, rather than card snapping.
+export function advanceOffset(offset, elapsedMs, cycle, speed=48) {
+  return normalizeOffset(offset + Math.max(0,elapsedMs)*speed/1000, cycle);
+}
+
+// Shift by one card from the current location, wrapping via the equivalent copy.
 export function adjacentOffset(offset, step, cycle, direction) {
   if (step <= 0 || cycle <= 0) return {start: 0, target: 0};
-  const current = normalizeOffset(offset, cycle);
-  const index = Math.round(current / step);
-  const count = Math.max(1, Math.round(cycle / step));
-  const canonical = index % count;
-  if (direction < 0 && canonical === 0) return {start: cycle, target: cycle - step};
-  return {start: current, target: Math.max(0, (canonical + (direction < 0 ? -1 : 1)) * step)};
+  let start = normalizeOffset(offset, cycle);
+  if(direction < 0 && start < step) start+=cycle;
+  return {start,target:start+(direction<0?-step:step)};
 }

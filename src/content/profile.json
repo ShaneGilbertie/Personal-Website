@@ -38,12 +38,26 @@
           "navTitle": "Sine-Gordon equation"
         },
         {
-          "title": "Inverse Beamforming for Ionospheric Electromagnetic Reconstruction",
+          "title": "Generalized Inverse Beamforming for Ionospheric Current Reconstruction",
           "meta": "Florida Institute of Technology · Jan–Aug 2026 · Supervisor: Dr. Paul Martin",
-          "description": "Investigated whether inverse beamforming methods adapted from acoustics could support ionospheric electromagnetic reconstruction and imaging. Helped identify, adapt, and integrate physical equations based on Spherical Elementary Current Systems (SECS) into a Python computational pipeline; developed tools for analyzing magnetometer measurements along the eastern seaboard of the United States.",
-          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging.",
+          "description": "Collaborative undergraduate research investigated whether generalized inverse beamforming (GIBF), a method adapted from aeroacoustics, could image ionospheric currents from ground magnetometer measurements. The mag-GIBF repository documents a preregistered synthetic benchmark using Spherical Elementary Current Systems (SECS), the secsy ground-field kernel, and a simulated magnetometer array. GIBF decomposes cross-spectral measurements into eigenmodes and solves a sparse inverse problem for each mode separately.",
+          "additional": "The completed benchmark found that relative source phase was detectable in ground magnetic measurements, but per-mode GIBF did not outperform a joint inversion with a shared-support prior (MMV-L1). I contributed to the Python computational work and ran the Experiment A Tier 2 simulations. The research team includes Elijah Mason and James Hamilton, under Dr. Paul Martin’s supervision. A methods paper is in preparation, according to the project repository.",
           "id": "research-ionospheric",
-          "navTitle": "Ionospheric inverse beamforming"
+          "navTitle": "Ionospheric inverse beamforming",
+          "materials": {
+            "links": [
+              {
+                "label": "mag-GIBF research repository",
+                "href": "https://github.com/Stridasaurus/mag-GIBF",
+                "type": "GitHub · collaborative research"
+              },
+              {
+                "label": "secsy ground-field kernel (upstream dependency)",
+                "href": "https://github.com/klaundal/secsy",
+                "type": "GitHub · third-party software"
+              }
+            ]
+          }
         }
       ]
     },

@@ -10,7 +10,7 @@
 - Approximate reference palette: black, purple, copper, amber and cream. Light and dark themes.
 - Experimental scientific aesthetic, with straightforward and accessible navigation.
 - A slim full-width decorative particle-collision banner below the navigation, and a selectable interactive gallery for electromagnetic induction, N-body and N-pendulum at the bottom before the footer. The induction visualization supports camera orbit, playback and model parameter controls; the mechanics demonstrations support playback and model settings. The induction film is a WebGL fallback and the collider poster is a reduced-motion fallback. Synthetic/idealized physical models, not measured events or comprehensive detector or circuit simulations.
-- Horizontally looping filmstrip above interactive simulations, mixing scientific and personal photographs with brief captions, source links and license credits. Supports arrows, touch scrolling, pause/play and reduced motion; image metadata lives in src/content/gallery.json.
+- Horizontally looping filmstrip above interactive simulations, mixing scientific and personal photographs with brief captions, source links and license credits. Supports continuous right-to-left motion, arrows, touch scrolling, interaction pauses and reduced motion; image metadata lives in src/content/gallery.json.
 - Level II interactive project demonstrations: N-body, N-pendulum and selected MATLAB work. Reuse the owner's numerical code where suitable; validate ports against original outputs.
 - No comprehensive mathematical notes or chronological research log in the initial scope.
 - Astro static site, HTML/CSS/JS, structured content, GitHub Pages, custom domain (not yet chosen/registered).
