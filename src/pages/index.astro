@@ -3,6 +3,7 @@ import Navigation from '../components/Navigation.astro';
 import CollisionBanner from '../components/CollisionBanner.astro';
 import PortfolioSection from '../components/PortfolioSection.astro';
 import SimulationGallery from '../components/SimulationGallery.astro';
+import PhotographyGallery from '../components/PhotographyGallery.astro';
 import AcademicTimeline from '../components/AcademicTimeline.astro';
 import ScientificInterests from '../components/ScientificInterests.astro';
 import AcademicWork from '../components/AcademicWork.astro';
@@ -57,6 +58,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
       </PortfolioSection>
       </>)}
     </div>
+    <PhotographyGallery />
     <SimulationGallery />
   </main>
   <footer class="site-footer frame">

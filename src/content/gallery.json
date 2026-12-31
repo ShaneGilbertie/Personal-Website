@@ -1,0 +1,61 @@
+[
+  {
+    "title": "ATLAS detector, CERN",
+    "src": "/images/gallery/atlas.webp",
+    "alt": "Inside the ATLAS particle detector at the Large Hadron Collider",
+    "width": 820,
+    "height": 547,
+    "credit": "SimonWaldherr / Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:CERN_LHC_ATLAS_Detector.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and re-encoded as WebP"
+  },
+  {
+    "title": "Pillars of Creation",
+    "src": "/images/gallery/pillars.webp",
+    "alt": "Hubble visible-light image of tall columns of interstellar gas and dust in the Eagle Nebula",
+    "width": 691,
+    "height": 720,
+    "credit": "NASA, ESA, Hubble Heritage Team (STScI/AURA)",
+    "source": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res.jpg#Licensing",
+    "changes": "Resized and re-encoded as WebP"
+  },
+  {
+    "title": "Shane Gilbertie",
+    "src": "/images/shane-portrait.webp",
+    "alt": "Shane Gilbertie seated among orchids wearing an American Physical Society shirt",
+    "width": 924,
+    "height": 2000,
+    "credit": "Personal photograph",
+    "position": "center 65%"
+  },
+  {
+    "title": "Gargamelle bubble chamber, 1973",
+    "src": "/images/gallery/gargamelle.webp",
+    "alt": "Historical bubble chamber photograph recording particle tracks from a neutrino interaction",
+    "width": 488,
+    "height": 720,
+    "credit": "CERN / Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Leptonic_event_in_Gargamelle_bubble_chamber.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Resized and re-encoded as WebP",
+    "fit": "contain"
+  },
+  {
+    "title": "Messier 101",
+    "src": "/images/gallery/m101.webp",
+    "alt": "Spiral galaxy M101 in a composite of infrared, visible-light and X-ray observations",
+    "width": 820,
+    "height": 656,
+    "credit": "NASA, ESA, CXC, JPL, Caltech and STScI",
+    "source": "https://commons.wikimedia.org/wiki/File:Spiral_Galaxy_M101.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Spiral_Galaxy_M101.jpg#Licensing",
+    "changes": "Resized and re-encoded as WebP",
+    "fit": "contain"
+  }
+]
