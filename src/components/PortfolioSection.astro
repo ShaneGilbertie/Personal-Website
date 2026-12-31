@@ -10,7 +10,12 @@ const { section } = Astro.props;
     <summary>Explore <span aria-hidden="true">+</span></summary>
     <div class="detail-content">
       {section.details.length ? section.details.map(item => (
-        <article><h3>{item.title}</h3><p>{item.description}</p></article>
+        <article>
+          <h3>{item.title}</h3>
+          {item.meta && <p class="item-meta">{item.meta}</p>}
+          <p>{item.description}</p>
+          {item.additional && <p>{item.additional}</p>}
+        </article>
       )) : <p class="muted">Content to be added and reviewed with Shane.</p>}
       <slot />
     </div>

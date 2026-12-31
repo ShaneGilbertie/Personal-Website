@@ -4,6 +4,7 @@ import PortfolioSection from '../components/PortfolioSection.astro';
 import SimulationGallery from '../components/SimulationGallery.astro';
 import profile from '../content/profile.json';
 import '../styles/site.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <!doctype html>
 <html lang="en">
@@ -31,14 +32,18 @@ import '../styles/site.css';
         <p class="bio">{profile.intro}</p>
         <div class="hero-actions"><a class="primary-link" href="#research">Explore research <span aria-hidden="true">↘</span></a><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="portrait-placeholder" role="img" aria-label="Professional portrait not yet provided">
-        <span>Portrait to be added</span>
+      <div class="portrait-frame">
+        <img src={base+profile.portrait} alt="Shane Gilbertie seated among orchids" width="924" height="2000" decoding="async" fetchpriority="high" />
       </div>
     </section>
     <div class="spectrum frame" aria-hidden="true"></div>
     <div class="portfolio frame">
       {profile.sections.map(section => <PortfolioSection section={section}>
-        {section.id === 'contact' && <a href={profile.github}>GitHub profile ↗</a>}
+        {section.id === 'contact' && <div class="contact-links">
+          <a href={'mailto:'+profile.academicEmail}>University email</a>
+          <a href={profile.github}>GitHub ↗</a>
+          <a href={profile.linkedin}>LinkedIn ↗</a>
+        </div>}
       </PortfolioSection>)}
     </div>
     <SimulationGallery />

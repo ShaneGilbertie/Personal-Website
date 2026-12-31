@@ -2,14 +2,152 @@
   "name": "Shane Gilbertie",
   "discipline": "Physics & Applied Mathematics",
   "institution": "Florida Institute of Technology",
-  "intro": "Exploring physical systems through mathematical modeling, scientific computing, and research.",
+  "intro": "I am an undergraduate double majoring in physics and applied mathematics at Florida Tech. My research interests include magnetic confinement, electromagnetic propulsion, and the application of linear and nonlinear partial differential equations to electromagnetism.",
   "github": "https://github.com/ShaneGilbertie",
+  "linkedin": "https://www.linkedin.com/in/shane-gilbertie",
+  "academicEmail": "sgilbertie2025@my.fit.edu",
+  "portrait": "/images/shane-portrait.webp",
   "sections": [
-    {"id":"about","title":"About","summary":"My academic background, education, and scientific interests.","details":[]},
-    {"id":"research","title":"Research","summary":"Current and previous research in physics and applied mathematics.","details":[]},
-    {"id":"projects","title":"Computational projects","summary":"Independent scientific investigations and interactive numerical demonstrations.","details":[{"title":"N-body gravitational dynamics","description":"Planned interactive demonstration; source implementation and scientific details to be reviewed."},{"title":"N-pendulum dynamics","description":"Planned interactive demonstration; source implementation and scientific details to be reviewed."},{"title":"MATLAB projects","description":"Selected visualizations to be added after reviewing the original code."}]},
-    {"id":"academic","title":"Academic work","summary":"Presentations, technical projects, and selected coursework.","details":[]},
-    {"id":"recognition","title":"Recognition & leadership","summary":"Academic achievements and scientific involvement.","details":[]},
-    {"id":"contact","title":"CV & contact","summary":"Professional links and curriculum vitae.","details":[]}
+    {
+      "id": "about",
+      "title": "About",
+      "summary": "Physics and applied mathematics undergraduate at Florida Tech, with interests in electromagnetic systems, mathematical modeling, and scientific computation.",
+      "details": [
+        {
+          "title": "Florida Institute of Technology",
+          "meta": "Melbourne, Florida · Expected May 2029",
+          "description": "B.S. in Physics and Applied Mathematics (double major). GPA: 4.00/4.00."
+        },
+        {
+          "title": "Indian River State College",
+          "meta": "Florida · May 2025",
+          "description": "Associate’s degree in Health Sciences."
+        },
+        {
+          "title": "Research interests",
+          "description": "Magnetic confinement; electromagnetic propulsion systems; linear and nonlinear partial differential equations in electromagnetism."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "summary": "Undergraduate research in ionospheric electromagnetic reconstruction and planned mathematical research on the sine-Gordon equation.",
+      "details": [
+        {
+          "title": "Undergraduate Research on the Sine-Gordon Equation",
+          "meta": "Florida Institute of Technology · Spring 2027 · Planned",
+          "description": "Planned undergraduate mathematics research through the Spring 2027 Undergraduate Research course, focusing on the sine-Gordon equation. Specific research questions, methods, and scope are to be determined."
+        },
+        {
+          "title": "Inverse Beamforming for Ionospheric Electromagnetic Reconstruction",
+          "meta": "Florida Institute of Technology · Jan–Aug 2026 · Supervisor: Dr. Paul Martin",
+          "description": "Investigated whether inverse beamforming methods adapted from acoustics could support ionospheric electromagnetic reconstruction and imaging. Helped identify, adapt, and integrate physical equations based on Spherical Elementary Current Systems (SECS) into a Python computational pipeline; developed tools for analyzing magnetometer measurements along the eastern seaboard of the United States.",
+          "additional": "Generated reconstruction outputs, simulated heat maps, and time-dependent visualizations. The investigation concluded with a negative feasibility finding: the particular IBF approach studied did not produce substantial reconstruction results and was judged unsuitable for ionospheric reconstruction and imaging."
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Computational projects",
+      "summary": "Mathematical modeling, numerical simulation, and scientific visualization, including a Meritorious SCUDEM competition submission.",
+      "details": [
+        {
+          "title": "Optimization of Spider Monkey Foraging Strategies Using Differential Equations",
+          "meta": "SCUDEM Mathematical Modeling Competition, COMAP · Oct–Nov 2026 · Meritorious distinction",
+          "description": "Collaborated on a model of two spider monkeys foraging under distance and communication constraints, including truthful signaling and deception. Incorporated probability theory and scientific literature into the model, derived an uncoupled ordinary differential equation, and performed numerical analysis in MATLAB. Contributed to the final submission and a ten-minute team presentation."
+        },
+        {
+          "title": "N-body gravitational dynamics",
+          "description": "Interactive demonstration planned; source implementation and scientific details to be reviewed."
+        },
+        {
+          "title": "N-pendulum dynamics",
+          "description": "Interactive demonstration planned; source implementation and scientific details to be reviewed."
+        },
+        {
+          "title": "MATLAB visualizations",
+          "description": "Selected visualizations to be added after reviewing the original code."
+        }
+      ]
+    },
+    {
+      "id": "academic",
+      "title": "Academic work",
+      "summary": "Selected coursework, scientific computing skills, academic presentations, and professional experience.",
+      "details": [
+        {
+          "title": "Lie Theory and Lie Algebras: Applications to Physics",
+          "meta": "MTH 4051 Abstract Algebra · Florida Institute of Technology · Dec 2026",
+          "description": "Scheduled 25-minute academic presentation on Lie theory and Lie algebras with applications to physics."
+        },
+        {
+          "title": "APS Global Physics Summit",
+          "meta": "American Physical Society · Mar 2026",
+          "description": "Conference attendee."
+        },
+        {
+          "title": "Relevant coursework",
+          "description": "Physics: Electromagnetic Theory, Physical Mechanics, Quantum Mechanics, Thermodynamics. Mathematics: Differential Geometry, Abstract Algebra, Linear Algebra, Complex Variables, Ordinary and Partial Differential Equations.",
+          "additional": "In progress as listed in the CV: Quantum Mechanics, Thermodynamics, and ODE/PDE."
+        },
+        {
+          "title": "Mathematical and computational skills",
+          "description": "ODE/PDE methods, differential geometry, linear algebra, complex analysis, mathematical modeling, numerical analysis, computational reconstruction, scientific visualization, numerical simulation, data analysis, and computational modeling."
+        },
+        {
+          "title": "Programming and astronomy",
+          "description": "Python (NumPy, SciPy, Pandas, Matplotlib, Seaborn, PyTorch), MATLAB, Bash, Git, LaTeX; manual and motorized telescope operation."
+        },
+        {
+          "title": "Clerical Assistant",
+          "meta": "Department of Physics and Space Sciences, Florida Institute of Technology · Oct 2026–Present",
+          "description": "Provide administrative and clerical support to faculty and departmental staff, including document organization and daily office responsibilities."
+        }
+      ]
+    },
+    {
+      "id": "recognition",
+      "title": "Recognition & leadership",
+      "summary": "Academic honors, mathematical modeling distinction, student organization leadership, and scientific outreach.",
+      "details": [
+        {
+          "title": "Meritorious distinction",
+          "meta": "SCUDEM Mathematical Modeling Competition, COMAP · 2026",
+          "description": "Awarded to the team’s mathematical modeling submission."
+        },
+        {
+          "title": "Sigma Pi Sigma",
+          "meta": "Physics Honor Society · Apr 2026",
+          "description": "Inducted in April 2026."
+        },
+        {
+          "title": "Dean’s List",
+          "meta": "Florida Institute of Technology · Fall 2025 and Spring 2026",
+          "description": "Recognized for academic achievement."
+        },
+        {
+          "title": "Treasurer, Society of Physics Students",
+          "meta": "Florida Institute of Technology · Jan 2026–Present · Renewed for 2027",
+          "description": "Helped secure approximately $20,000 in funding for student participation in conferences, scientific meetings, and educational events. Managed organizational budgeting and supported conference travel, expense reimbursements, fundraising, and student outreach."
+        },
+        {
+          "title": "Vice President, Student Mathematical Society",
+          "meta": "Florida Institute of Technology · 2026–Present",
+          "description": "Student organization leadership."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "CV & contact",
+      "summary": "Academic background, professional profiles, and university contact information.",
+      "details": [
+        {
+          "title": "Curriculum vitae",
+          "description": "Education, research, projects, academic honors, skills, leadership, and professional experience are available in the sections above."
+        }
+      ]
+    }
   ]
 }
