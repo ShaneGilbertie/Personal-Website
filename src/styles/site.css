@@ -191,7 +191,7 @@ h1 span { color:var(--warm); }
 .project-figures figcaption a { display:inline-block; margin-top:.25rem; font-weight:550; }
 
 /* Independent project accordions leave every title visible in the compact view. */
-.portfolio-grouped { grid-template-columns:1fr; gap:1.15rem; }
+.portfolio-grouped { gap:1.15rem; }
 .project-accordion { display:grid; gap:.55rem; min-width:0; }
 .project-entry { border:1px solid var(--line); border-radius:4px; min-width:0; scroll-margin-top:.75rem; }
 .project-entry > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; cursor:pointer; padding:.85rem 1rem; }
@@ -272,3 +272,11 @@ h1 span { color:var(--warm); }
   .academic-entry { grid-template-columns:1fr; gap:.3rem; }
   .academic-content { gap:1.5rem; }
 }
+
+/* Section-level folders keep the research and project lists compact. */
+.section-folder { min-width:0; align-self:start; }
+.section-folder[open] { grid-column:1/-1; }
+.section-folder > summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:.5rem; color:var(--accent); font-weight:550; border:1px solid var(--line); padding:.6rem .85rem; border-radius:4px; }
+.section-folder > summary:hover { background:var(--surface); }
+.section-folder[open] > summary > span { transform:rotate(45deg); }
+.section-folder > .project-accordion { margin-top:.75rem; }
