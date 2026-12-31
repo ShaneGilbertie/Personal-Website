@@ -6,7 +6,7 @@
 - Left introduction and right professional portrait; sticky navigation with dropdowns; summaries remain visible and details expand.
 - Approximate reference palette: black, purple, copper, amber and cream. Light and dark themes.
 - Experimental scientific aesthetic, with straightforward and accessible navigation.
-- Prerendered particle collision at the very top, with opposing beams entering from offscreen and colliding in the middle; separate bar magnet/solenoid electromagnetic induction clip at the very bottom. Both are full-width cinematic panels, loop with fades, and provide manual play/pause and seeking. Decorative illustrations, not quantitative simulations. The prior shared cycling header concept is superseded by the separate placement requested by Shane.
+- Prerendered particle collision at the very top, with opposing beams entering from offscreen and colliding in the middle; separate bar magnet/solenoid electromagnetic induction clip at the very bottom. Both are full-width cinematic panels, loop with fades, and provide manual play/pause and seeking. Decorative, mathematically modeled illustrations: three distinct kinematically allowed synthetic collision events and a point-dipole/thin-coil induction model. Not measured events or full detector simulations. The prior shared cycling header concept is superseded by the separate placement requested by Shane.
 - Horizontally looping strip of scientific imagery near the bottom, pausable, sourced and credited.
 - Level II interactive project demonstrations: N-body, N-pendulum and selected MATLAB work. Reuse the owner's numerical code where suitable; validate ports against original outputs.
 - No comprehensive mathematical notes or chronological research log in the initial scope.

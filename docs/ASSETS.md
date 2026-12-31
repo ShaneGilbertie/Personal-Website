@@ -10,7 +10,7 @@ Gather gradually with Shane. Do not publish unreviewed CV details, private infor
 - [ ] Presentations, posters, reports and approved public research plots.
 - [ ] Awards, honors, organizations and leadership.
 - [ ] N-body, N-pendulum and selected MATLAB source code; original outputs for comparison.
-- [x] First-pass original prerendered particle collision and electromagnetic-induction clips; review with Shane before publication.
+- [x] Original prerendered 3D particle collision and electromagnetic-induction clips; review with Shane before publication. See SCIENTIFIC_MEDIA.md for assumptions and reproduction.
 - [ ] Scientific gallery images, captions, sources, licenses and credits.
 
 The draft page uses generic summaries and placeholders until the owner approves details.
