@@ -4,7 +4,10 @@ import ProjectDemo from './ProjectDemo.astro';
 ---
 <section id="simulations" class="simulation-gallery" aria-labelledby="simulation-gallery-title">
   <div class="frame gallery-heading">
-    <h2 id="simulation-gallery-title">Interactive simulations</h2>
+    <div class="gallery-copy">
+      <h2 id="simulation-gallery-title">Interactive simulations</h2>
+      <p>I created this section to share visualizations of mathematical and physical calculations that I have explored and found particularly interesting. Some are drawn directly from my personal projects and academic research, while others illustrate physical phenomena I enjoy investigating.</p>
+    </div>
     <div class="simulation-selector" role="group" aria-label="Choose a simulation" hidden>
       <button type="button" data-select-simulation="collider" aria-controls="collider-panel" aria-pressed="true">Particle collision</button>
       <button type="button" data-select-simulation="induction" aria-controls="induction-panel" aria-pressed="false">Electromagnetic induction</button>

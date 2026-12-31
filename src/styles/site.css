@@ -119,6 +119,8 @@ h1 span { color:var(--warm); }
 .simulation-gallery [hidden] { display:none !important; }
 .gallery-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem 2rem; flex-wrap:wrap; padding-block:1.5rem 1.25rem; }
 .gallery-heading h2 { font-size:clamp(1.85rem,3.3vw,2.7rem); }
+.gallery-copy { flex:1 1 100%; }
+.gallery-copy p { margin:.7rem 0 0; max-width:78ch; color:var(--muted); font-size:.93rem; }
 .simulation-selector { display:flex; flex-wrap:wrap; gap:.45rem; }
 .simulation-selector button { border:1px solid var(--line); border-radius:4px; background:var(--bg); color:var(--ink); padding:.55rem .85rem; font-size:.88rem; }
 .simulation-selector button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--bg); }
