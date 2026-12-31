@@ -235,9 +235,16 @@
             ]
           },
           "meta": "Independent mechanics project · Python / Lagrangian mechanics",
-          "additional": "Using cumulative mass Mᵢ = Σₖ₌ᵢⁿ mₖ, the acceleration matrix has entries Aᵢⱼ = Mₘₐₓ₍ᵢ,ⱼ₎ ℓᵢℓⱼ cos(θᵢ − θⱼ). The velocity and gravity terms are assembled separately, giving A(θ)θ̈ + V(θ,θ̇) + G(θ) = 0. The original Python solver uses adaptive DOP853; the browser directly solves the matrix at every fixed-step RK4 stage. The model allows arbitrary n, while the responsive browser demo limits n to eight.",
+          "additional": "The original Python solver uses adaptive DOP853; the browser directly solves the matrix at every fixed-step RK4 stage. The model allows arbitrary n, while the responsive browser demo limits n to eight.",
           "id": "project-npendulum",
-          "navTitle": "N-pendulum dynamics"
+          "navTitle": "N-pendulum dynamics",
+          "equation": {
+            "heading": "Generalized equations of motion",
+            "src": "/projects/pendulum/equation.svg",
+            "alt": "Expanded generalized acceleration equation: theta double-dot equals minus the inverse of the symmetric mass matrix A multiplied by the sum of the velocity vector V and gravitational vector G. A sub i j equals M sub max(i,j) times ell sub i j times cosine Delta sub i j. V sub i is the sum over j from 1 to n of M sub max(i,j) times ell sub i j times theta dot sub j squared times sine Delta sub i j. G sub i equals M sub i times g times ell sub i times sine theta sub i.",
+            "caption": "Expanded matrix expression for the angular accelerations of an arbitrary n-link pendulum. The first, second and final rows are shown explicitly; the intervening rows follow the same indexed expressions.",
+            "notation": "Mᵢ = Σₖ₌ᵢⁿ mₖ, ℓᵢⱼ = ℓᵢℓⱼ, and Δᵢⱼ = θᵢ − θⱼ. Each θᵢ is measured from the downward vertical."
+          }
         }
       ]
     },

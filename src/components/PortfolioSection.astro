@@ -1,5 +1,6 @@
 ---
 import ProjectMaterials from './ProjectMaterials.astro';
+import ProjectEquation from './ProjectEquation.astro';
 const { section } = Astro.props;
 const grouped = section.id === 'research' || section.id === 'projects';
 ---
@@ -23,6 +24,7 @@ const grouped = section.id === 'research' || section.id === 'projects';
           </summary>
           <div class="detail-content project-entry-content">
             <p>{item.description}</p>
+            {item.equation && <ProjectEquation equation={item.equation} />}
             {item.additional && <p>{item.additional}</p>}
             {item.materials && <ProjectMaterials materials={item.materials} />}
           </div>
@@ -39,6 +41,7 @@ const grouped = section.id === 'research' || section.id === 'projects';
             <h3>{item.title}</h3>
             {item.meta && <p class="item-meta">{item.meta}</p>}
             <p>{item.description}</p>
+            {item.equation && <ProjectEquation equation={item.equation} />}
             {item.additional && <p>{item.additional}</p>}
             {item.materials && <ProjectMaterials materials={item.materials} />}
           </article>

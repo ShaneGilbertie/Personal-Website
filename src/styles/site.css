@@ -280,3 +280,14 @@ h1 span { color:var(--warm); }
 .section-folder > summary:hover { background:var(--surface); }
 .section-folder[open] > summary > span { transform:rotate(45deg); }
 .section-folder > .project-accordion { margin-top:.75rem; }
+
+/* Scalable, theme-aware mathematical figure inside an individual project. */
+.project-equation { margin:1.4rem 0; min-width:0; }
+.project-equation h4 { font-size:1rem; margin:0 0 .5rem; font-weight:600; }
+.project-equation .equation-notation { color:var(--muted); font-size:.88rem; margin:0 0 .7rem; }
+.equation-scroll { max-width:100%; overflow-x:auto; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:clamp(.65rem,2vw,1.25rem); }
+.equation-scroll img { display:block; width:100%; max-width:840px; min-width:640px; height:auto; margin-inline:auto; }
+.equation-scroll:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+:root[data-theme="dark"] .equation-scroll img { filter:invert(1); }
+.project-equation figcaption { color:var(--muted); font-size:.8rem; line-height:1.6; margin:.55rem 0 0; }
+.project-equation figcaption a { white-space:nowrap; }

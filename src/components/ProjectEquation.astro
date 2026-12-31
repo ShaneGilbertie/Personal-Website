@@ -1,0 +1,13 @@
+---
+const { equation } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const src = base + equation.src;
+---
+<figure class="project-equation">
+  <h4>{equation.heading}</h4>
+  <p class="equation-notation">{equation.notation}</p>
+  <div class="equation-scroll" tabindex="0" role="region" aria-label="Expanded equation; scroll horizontally on small screens">
+    <img src={src} alt={equation.alt} loading="lazy" decoding="async" />
+  </div>
+  <figcaption>{equation.caption} <a href={src}>View full-size equation</a> · <a href={src} download>Download SVG</a></figcaption>
+</figure>
