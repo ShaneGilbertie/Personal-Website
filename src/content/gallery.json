@@ -12,6 +12,19 @@
     "changes": "Resized and re-encoded as WebP"
   },
   {
+    "title": "Carina Nebula · Roman",
+    "src": "/images/gallery/roman-carina.webp",
+    "alt": "Infrared view of the Gum 31 region, with dense star fields and clouds of gas and dust around a blue cavity",
+    "width": 820,
+    "height": 462,
+    "credit": "NASA, STScI, Caltech/IPAC",
+    "source": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex/",
+    "license": "Image use policy",
+    "licenseUrl": "https://www.stsci.edu/copyright",
+    "changes": "Web preview resized and re-encoded as WebP",
+    "fit": "contain"
+  },
+  {
     "title": "Pillars of Creation",
     "src": "/images/gallery/pillars.webp",
     "alt": "Hubble visible-light image of tall columns of interstellar gas and dust in the Eagle Nebula",
@@ -22,15 +35,6 @@
     "license": "Public domain",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res.jpg#Licensing",
     "changes": "Resized and re-encoded as WebP"
-  },
-  {
-    "title": "Shane Gilbertie",
-    "src": "/images/shane-portrait.webp",
-    "alt": "Shane Gilbertie seated among orchids wearing an American Physical Society shirt",
-    "width": 924,
-    "height": 2000,
-    "credit": "Personal photograph",
-    "position": "center 65%"
   },
   {
     "title": "Gargamelle bubble chamber, 1973",
@@ -46,6 +50,19 @@
     "fit": "contain"
   },
   {
+    "title": "Fornax A · Roman",
+    "src": "/images/gallery/roman-fornax.webp",
+    "alt": "Lenticular galaxy Fornax A and neighboring spiral galaxy NGC 1317 surrounded by diffuse shells of stars",
+    "width": 820,
+    "height": 541,
+    "credit": "NASA, STScI, Caltech/IPAC",
+    "source": "https://science.nasa.gov/asset/roman/fornax-a/",
+    "license": "Image use policy",
+    "licenseUrl": "https://www.stsci.edu/copyright",
+    "changes": "Web preview resized and re-encoded as WebP",
+    "fit": "contain"
+  },
+  {
     "title": "Messier 101",
     "src": "/images/gallery/m101.webp",
     "alt": "Spiral galaxy M101 in a composite of infrared, visible-light and X-ray observations",
@@ -56,6 +73,19 @@
     "license": "Public domain",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Spiral_Galaxy_M101.jpg#Licensing",
     "changes": "Resized and re-encoded as WebP",
+    "fit": "contain"
+  },
+  {
+    "title": "Abell 3128 · Roman",
+    "src": "/images/gallery/roman-abell-3128.webp",
+    "alt": "Wide-field infrared image of hundreds of galaxies and foreground stars in the direction of galaxy cluster Abell 3128",
+    "width": 820,
+    "height": 555,
+    "credit": "NASA, Caltech/IPAC, STScI",
+    "source": "https://science.nasa.gov/asset/roman/abell-3128/",
+    "license": "Image use policy",
+    "licenseUrl": "https://www.stsci.edu/copyright",
+    "changes": "Web preview resized and re-encoded as WebP",
     "fit": "contain"
   }
 ]

@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <button type="button" data-gallery-next aria-label="Next photograph" aria-controls="photo-filmstrip">→</button>
     </div>
   </div>
-  <div id="photo-filmstrip" class="frame photo-filmstrip" tabindex="0" role="region" aria-label="Scientific and personal photographs; scroll horizontally to browse">
+  <div id="photo-filmstrip" class="frame photo-filmstrip" tabindex="0" role="region" aria-label="Scientific photographs; scroll horizontally to browse">
     {photos.map(photo=>(
       <figure class="photo-gallery-card">
         <div class="photo-gallery-image">
