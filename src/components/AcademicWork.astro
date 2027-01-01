@@ -1,0 +1,72 @@
+---
+import ProjectMaterials from './ProjectMaterials.astro';
+const {section}=Astro.props;
+const {presentations,coursework,courseworkNote,skills,experience}=section.groups;
+---
+<section id="academic" class="portfolio-section academic-section" aria-labelledby="academic-heading">
+  <div class="section-intro">
+    <h2 id="academic-heading">{section.title}</h2>
+    <p>{section.summary}</p>
+  </div>
+  <details class="section-folder">
+    <summary>Explore academic work <span aria-hidden="true">+</span></summary>
+    <div class="project-accordion">
+      <details id="academic-presentations" class="project-entry">
+        <summary><div class="project-entry-label"><h3>Presentations &amp; conferences</h3></div><span class="project-entry-icon" aria-hidden="true">+</span></summary>
+        <div class="academic-content project-entry-content">
+          {presentations.map(item=>(
+            <article class="academic-entry">
+              <div class="academic-date">{item.date}</div>
+              <div class="academic-entry-copy">
+                <p class="academic-context">{item.context}</p>
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+                {item.materials && <ProjectMaterials materials={item.materials} />}
+              </div>
+            </article>
+          ))}
+        </div>
+      </details>
+      <details id="academic-coursework" class="project-entry">
+        <summary><div class="project-entry-label"><h3>Selected coursework</h3></div><span class="project-entry-icon" aria-hidden="true">+</span></summary>
+        <div class="project-entry-content">
+          <div class="academic-columns">
+            {coursework.map(group=>(
+              <div class="academic-list-group">
+                <h4>{group.title}</h4>
+                <ul>{group.items.map(item=><li>{item}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <p class="academic-note">{courseworkNote}</p>
+        </div>
+      </details>
+      <details id="academic-skills" class="project-entry">
+        <summary><div class="project-entry-label"><h3>Technical skills</h3></div><span class="project-entry-icon" aria-hidden="true">+</span></summary>
+        <div class="project-entry-content academic-columns">
+          {skills.map(group=>(
+            <div class="academic-list-group">
+              <h4>{group.title}</h4>
+              <ul>{group.items.map(item=><li>{item}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </details>
+      <details id="academic-experience" class="project-entry">
+        <summary><div class="project-entry-label"><h3>Professional experience</h3></div><span class="project-entry-icon" aria-hidden="true">+</span></summary>
+        <div class="academic-content project-entry-content">
+          {experience.map(item=>(
+            <article class="academic-entry">
+              <div class="academic-date">{item.date}</div>
+              <div class="academic-entry-copy">
+                <p class="academic-context">{item.context}</p>
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </details>
+    </div>
+  </details>
+</section>

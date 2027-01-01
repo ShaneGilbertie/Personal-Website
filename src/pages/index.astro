@@ -1,0 +1,81 @@
+---
+import Navigation from '../components/Navigation.astro';
+import CollisionBanner from '../components/CollisionBanner.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import SimulationGallery from '../components/SimulationGallery.astro';
+import PhotographyGallery from '../components/PhotographyGallery.astro';
+import AcademicTimeline from '../components/AcademicTimeline.astro';
+import ScientificInterests from '../components/ScientificInterests.astro';
+import AcademicWork from '../components/AcademicWork.astro';
+import AcademicFooter from '../components/AcademicFooter.astro';
+import Recognition from '../components/Recognition.astro';
+import profile from '../content/profile.json';
+import '../styles/site.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const title = 'Shane Gilbertie | Physics & Applied Mathematics';
+const description = 'Shane Gilbertie — physics and applied mathematics academic portfolio.';
+const canonical = new URL(base + '/', Astro.site);
+const socialImage = new URL(base + profile.portrait, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="canonical" href={canonical.href} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical.href} />
+  <meta property="og:site_name" content={profile.name} />
+  <meta property="og:image" content={socialImage.href} />
+  <meta property="og:image:alt" content="Shane Gilbertie seated among orchids" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href={base+'/favicon.svg'} />
+  <script is:inline>
+    try {
+      const saved = localStorage.getItem('site-theme');
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Navigation name={profile.name} />
+  <main id="main">
+    <CollisionBanner />
+    <section class="hero frame" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="institution">{profile.institution}</p>
+        <h1 id="name">Shane<br/>Gilbertie<span>.</span></h1>
+        <p class="discipline">{profile.discipline}</p>
+        <p class="bio">{profile.intro}</p>
+        <div class="hero-actions"><a class="primary-link" href="#research">Explore research <span aria-hidden="true">↘</span></a><a href={base+profile.cv} download>Download CV <span aria-hidden="true">↓</span></a><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="portrait-frame">
+        <img src={base+profile.portrait} alt="Shane Gilbertie seated among orchids" width="924" height="2000" decoding="async" fetchpriority="high" />
+      </div>
+    </section>
+    <div class="spectrum frame" aria-hidden="true"></div>
+    <div class="portfolio frame">
+      <ScientificInterests interests={profile.scientificInterests} />
+      {profile.sections.map(section => section.id === 'academic' ? <AcademicWork section={section} /> : section.id === 'recognition' ? <Recognition section={section} /> : <>
+      <PortfolioSection section={section}>
+        <Fragment slot="timeline">{section.id === 'about' && <AcademicTimeline timeline={profile.timeline} />}</Fragment>
+        {section.id === 'contact' && <div class="contact-links">
+          <a href={base+profile.cv} download>Download CV (PDF)</a>
+          <a href={'mailto:'+profile.academicEmail}>University email</a>
+          <a href={profile.github}>GitHub ↗</a>
+          <a href={profile.linkedin}>LinkedIn ↗</a>
+        </div>}
+      </PortfolioSection>
+      </>)}
+    </div>
+    <PhotographyGallery />
+    <SimulationGallery />
+  </main>
+  <AcademicFooter profile={profile} />
+</body>
+</html>

@@ -1,0 +1,504 @@
+{
+  "name": "Shane Gilbertie",
+  "discipline": "Physics & Applied Mathematics",
+  "institution": "Florida Institute of Technology",
+  "intro": "I am an undergraduate double majoring in physics and applied mathematics at Florida Tech. My research interests include magnetic confinement, classical and computational mechanics, and the application of linear and nonlinear partial differential equations to electromagnetism.",
+  "github": "https://github.com/ShaneGilbertie",
+  "linkedin": "https://www.linkedin.com/in/shane-gilbertie",
+  "academicEmail": "sgilbertie2025@my.fit.edu",
+  "portrait": "/images/shane-portrait.webp",
+  "sections": [
+    {
+      "id": "about",
+      "title": "About me",
+      "summary": "Physics and applied mathematics undergraduate at Florida Tech, with interests in electromagnetism, mechanics, mathematical modeling, and scientific computation.",
+      "details": [
+        {
+          "title": "Florida Institute of Technology",
+          "meta": "Melbourne, Florida · Expected May 2029",
+          "description": "B.S. in Physics and Applied Mathematics (double major). GPA: 4.00/4.00."
+        },
+        {
+          "title": "Indian River State College",
+          "meta": "Florida · May 2025",
+          "description": "Associate’s degree in Health Sciences."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "summary": "Undergraduate research in mathematical physics, including current work on the sine-Gordon equation and previous ionospheric electromagnetic reconstruction.",
+      "details": [
+        {
+          "title": "Undergraduate Research on the Sine-Gordon Equation",
+          "meta": "Florida Institute of Technology · Spring 2027–Present",
+          "description": "Current undergraduate mathematics research focusing on the sine-Gordon equation through the Spring 2027 Undergraduate Research course. Specific questions, methods, and scope are developing.",
+          "id": "research-sine-gordon",
+          "navTitle": "Sine-Gordon equation"
+        },
+        {
+          "title": "Generalized Inverse Beamforming for Ionospheric Current Reconstruction",
+          "meta": "Florida Institute of Technology · Jan–Aug 2026 · Supervisor: Dr. Paul Martin",
+          "description": "Collaborative undergraduate research investigated whether generalized inverse beamforming (GIBF), a method adapted from aeroacoustics, could image ionospheric currents from ground magnetometer measurements. The mag-GIBF repository documents a preregistered synthetic benchmark using Spherical Elementary Current Systems (SECS), the secsy ground-field kernel, and a simulated magnetometer array. GIBF decomposes cross-spectral measurements into eigenmodes and solves a sparse inverse problem for each mode separately.",
+          "additional": "The completed benchmark found that relative source phase was detectable in ground magnetic measurements, but per-mode GIBF did not outperform a joint inversion with a shared-support prior (MMV-L1). I contributed to the Python computational work and ran the Experiment A Tier 2 simulations. The research team includes Elijah Mason and James Hamilton, under Dr. Paul Martin’s supervision. A methods paper is in preparation, according to the project repository.",
+          "id": "research-ionospheric",
+          "navTitle": "Ionospheric inverse beamforming",
+          "materials": {
+            "links": [
+              {
+                "label": "mag-GIBF research repository",
+                "href": "https://github.com/Stridasaurus/mag-GIBF",
+                "type": "GitHub · collaborative research"
+              },
+              {
+                "label": "secsy ground-field kernel (upstream dependency)",
+                "href": "https://github.com/klaundal/secsy",
+                "type": "GitHub · third-party software"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Computational projects",
+      "summary": "Numerical mechanics and mathematical modeling, with interactive physics demonstrations, benchmark figures, and downloadable Python and MATLAB source.",
+      "details": [
+        {
+          "title": "SCUDEM XI 2026 · Group Dynamics in Foraging",
+          "meta": "COMAP · Problem B · Oct–Nov 2026 · Meritorious distinction · SCUDEM team",
+          "description": "Our team studied how separation and the accuracy and detail of shared information affect cooperative foraging. I contributed to the scalar differential-equation model and MATLAB numerical analysis.",
+          "additional": "Each animal’s core range is represented by a circular area. Their physical overlap is the intersection of two disks; the model separately uses normalized separation r and the cubic communication factor C(r) = (1 − r)r², which peaks at r = 2/3. The scalar knowledge fraction S(t) satisfies dS/dt = A(1 − S) − BS, with A = λ + βaC(r)d and B = γ + μ(1 − a)C(r)d. Its equilibrium is S* = A/(A + B). Relative to no communication, it improves precisely when accuracy a > λμ/(γβ + λμ), for nonzero communication. With the illustrative parameters used here that threshold is 0.50. The values are not fitted field data.",
+          "materials": {
+            "note": "SCUDEM team project; revised model-aligned plotting scripts and web figures, not verified exact copies of the submitted files. Figures are rendered from the same equations as the downloadable MATLAB scripts.",
+            "links": [
+              {
+                "label": "Submitted team presentation",
+                "href": "https://youtu.be/4Egna2Ifr7k",
+                "type": "Video"
+              }
+            ],
+            "figures": [
+              {
+                "src": "/projects/scudem/figures/01_knowledge_dynamics.png",
+                "alt": "Three knowledge fractions converge to the same equilibrium of approximately 0.771",
+                "caption": "Knowledge dynamics under three initial conditions. All converge to the same stable equilibrium.",
+                "download": "/projects/scudem/matlab/knowledge_dynamics.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/02_separation_comparison.png",
+                "alt": "Cubic communication peaks at two thirds and quadratic comparison peaks at one half",
+                "caption": "Cubic versus quadratic communication: spatial optima depend on the model assumptions.",
+                "download": "/projects/scudem/matlab/separation_comparison.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/03_accuracy_heatmap.png",
+                "alt": "Heatmap of stable knowledge across separation and message accuracy",
+                "caption": "Equilibrium knowledge across separation and accuracy. The horizontal line marks the beneficial-communication threshold; the vertical line marks maximum cubic communication.",
+                "download": "/projects/scudem/matlab/accuracy_heatmap.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/04_detail_sensitivity.png",
+                "alt": "Equilibrium knowledge rises, stays constant, or falls with detail depending on accuracy",
+                "caption": "At fixed separation, increasing detail may help or harm depending on accuracy. At the threshold, detail leaves equilibrium unchanged.",
+                "download": "/projects/scudem/matlab/detail_sensitivity.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              },
+              {
+                "src": "/projects/scudem/figures/05_equilibrium_vs_accuracy.png",
+                "alt": "Equilibrium knowledge crosses the no-communication baseline at accuracy 0.5",
+                "caption": "For these parameters, communication improves equilibrium only above accuracy 0.50.",
+                "download": "/projects/scudem/matlab/equilibrium_vs_accuracy.m",
+                "downloadLabel": "Download MATLAB script (.m)"
+              }
+            ]
+          },
+          "id": "project-scudem",
+          "navTitle": "SCUDEM · Group Dynamics in Foraging"
+        },
+        {
+          "title": "Orbital mechanics and N-body dynamics",
+          "description": "Independent numerical study of gravitational N-body dynamics using softened Newtonian forces. The original Python project includes Velocity Verlet, RK4, implicit Euler and Gragg–Bulirsch–Stoer (GBS) methods, with numerical experiments on energy, momentum, convergence and reversibility.",
+          "meta": "Independent project · Python / Jupyter",
+          "additional": "The browser demonstration evolves three-dimensional state using pairwise softened acceleration and kick–drift–kick Velocity Verlet (G = 1, ε = 1), shown as a planar projection. The initial conditions are illustrative; the figures below are separate results from the supplied original Python benchmark experiments, not generated by this browser demo.",
+          "materials": {
+            "links": [
+              {
+                "label": "Run N-body simulation",
+                "href": "#simulations",
+                "simulation": "nbody",
+                "type": "Interactive browser demo"
+              },
+              {
+                "label": "Original Python source (all methods)",
+                "href": "/projects/nbody/python-source.zip",
+                "download": true,
+                "type": "ZIP"
+              },
+              {
+                "label": "Velocity Verlet implementation",
+                "href": "/projects/nbody/source/bodies_velocity_verlet.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Canonical N-body core",
+                "href": "/projects/nbody/source/nbody_core.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Benchmark driver",
+                "href": "/projects/nbody/source/Error.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Historical project repository",
+                "href": "https://github.com/ShaneGilbertie/orbital-mechanics-simulator",
+                "type": "GitHub · earlier development"
+              }
+            ],
+            "figureHeading": "Original Python validation and benchmark figures",
+            "figures": [
+              {
+                "src": "/projects/nbody/figures/e1_2_invariants.png",
+                "alt": "Conservation diagnostics for the N-body benchmark",
+                "caption": "Conservation diagnostics from the original invariant benchmark."
+              },
+              {
+                "src": "/projects/nbody/figures/e1_2_reversibility.png",
+                "alt": "N-body time reversibility experiment",
+                "caption": "Time-reversibility diagnostics from the original Python experiment."
+              },
+              {
+                "src": "/projects/nbody/figures/e3_modified_midpoint_convergence.png",
+                "alt": "Modified midpoint convergence",
+                "caption": "Modified midpoint convergence study."
+              },
+              {
+                "src": "/projects/nbody/figures/e5_energy_histories.png",
+                "alt": "Energy histories of numerical methods",
+                "caption": "Energy histories comparing numerical methods."
+              },
+              {
+                "src": "/projects/nbody/figures/e6_0_encounter_timeline.png",
+                "alt": "Encounter timeline from numerical experiment",
+                "caption": "Close-encounter timeline."
+              },
+              {
+                "src": "/projects/nbody/figures/e6_error_vs_work.png",
+                "alt": "Numerical error versus computational work",
+                "caption": "Error versus work comparison."
+              },
+              {
+                "src": "/projects/nbody/figures/energy_comparison_three_methods.png",
+                "alt": "Energy comparison for three numerical methods",
+                "caption": "Energy comparison across three numerical methods."
+              },
+              {
+                "src": "/projects/nbody/figures/rk4_convergence_comparison.png",
+                "alt": "RK4 convergence comparison",
+                "caption": "RK4 convergence comparison."
+              }
+            ]
+          },
+          "id": "project-nbody",
+          "navTitle": "N-body dynamics"
+        },
+        {
+          "title": "N-pendulum dynamics",
+          "description": "A generalized planar chain of n point masses connected by rigid massless rods, with frictionless joints and no damping. Each absolute angle is measured from the downward vertical. The model derives the equations from kinetic and gravitational potential energy through Euler–Lagrange equations.",
+          "materials": {
+            "links": [
+              {
+                "label": "Run N-pendulum simulation",
+                "href": "#simulations",
+                "simulation": "pendulum",
+                "type": "Interactive browser demo"
+              },
+              {
+                "label": "Original Python source and tests",
+                "href": "/projects/pendulum/python-source.zip",
+                "download": true,
+                "type": "ZIP"
+              },
+              {
+                "label": "Lagrangian model implementation",
+                "href": "/projects/pendulum/source/pendulum/model.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Adaptive integrator",
+                "href": "/projects/pendulum/source/pendulum/integrator.py",
+                "download": true,
+                "type": "Python"
+              },
+              {
+                "label": "Desktop application entry point",
+                "href": "/projects/pendulum/source/main.py",
+                "download": true,
+                "type": "Python"
+              }
+            ]
+          },
+          "meta": "Independent mechanics project · Python / Lagrangian mechanics",
+          "additional": "The original Python solver uses adaptive DOP853; the browser directly solves the matrix at every fixed-step RK4 stage. The model allows arbitrary n, while the responsive browser demo limits n to eight.",
+          "id": "project-npendulum",
+          "navTitle": "N-pendulum dynamics",
+          "equation": {
+            "heading": "Generalized equations of motion",
+            "src": "/projects/pendulum/equation.svg",
+            "alt": "Expanded generalized acceleration equation: theta double-dot equals minus the inverse of the symmetric mass matrix A multiplied by the sum of the velocity vector V and gravitational vector G. A sub i j equals M sub max(i,j) times ell sub i j times cosine Delta sub i j. V sub i is the sum over j from 1 to n of M sub max(i,j) times ell sub i j times theta dot sub j squared times sine Delta sub i j. G sub i equals M sub i times g times ell sub i times sine theta sub i.",
+            "caption": "Expanded matrix expression for the angular accelerations of an arbitrary n-link pendulum. The first, second and final rows are shown explicitly; the intervening rows follow the same indexed expressions.",
+            "notation": "Mᵢ = Σₖ₌ᵢⁿ mₖ, ℓᵢⱼ = ℓᵢℓⱼ, and Δᵢⱼ = θᵢ − θⱼ. Each θᵢ is measured from the downward vertical."
+          }
+        }
+      ]
+    },
+    {
+      "id": "academic",
+      "title": "Academic work",
+      "summary": "Presentations, conferences, selected coursework, technical skills, and academic employment.",
+      "groups": {
+        "presentations": [
+          {
+            "title": "Lie Theory and Lie Algebras: Applications to Physics",
+            "description": "Academic presentation materials on Lie theory and Lie algebras with applications to physics. The slides are titled “Lie Theory: From Groups to Infinitesimal Symmetry.”",
+            "materials": {
+              "links": [
+                {
+                  "label": "View presentation (PDF)",
+                  "href": "/documents/Lie_Theory_Shane_Gilbertie.pdf",
+                  "type": "16-slide presentation"
+                },
+                {
+                  "label": "Download slides",
+                  "href": "/documents/Lie_Theory_Shane_Gilbertie.pdf",
+                  "type": "PDF",
+                  "download": true
+                }
+              ]
+            },
+            "date": "Dec 2026",
+            "context": "MTH 4051 Abstract Algebra · Florida Institute of Technology"
+          },
+          {
+            "title": "APS Global Physics Summit",
+            "description": "Conference attendee.",
+            "date": "Mar 2026",
+            "context": "American Physical Society"
+          }
+        ],
+        "coursework": [
+          {
+            "title": "Physics",
+            "items": [
+              "Electromagnetic Theory",
+              "Physical Mechanics",
+              "Quantum Mechanics",
+              "Thermodynamics"
+            ]
+          },
+          {
+            "title": "Mathematics",
+            "items": [
+              "Differential Geometry",
+              "Abstract Algebra",
+              "Linear Algebra",
+              "Complex Variables",
+              "Ordinary and Partial Differential Equations"
+            ]
+          }
+        ],
+        "courseworkNote": "In progress as listed in the CV: Quantum Mechanics, Thermodynamics, and ODE/PDE.",
+        "skills": [
+          {
+            "title": "Mathematical methods",
+            "items": [
+              "ODE/PDE methods",
+              "Differential geometry",
+              "Linear algebra",
+              "Complex analysis"
+            ]
+          },
+          {
+            "title": "Scientific computing",
+            "items": [
+              "Mathematical and computational modeling",
+              "Numerical analysis and simulation",
+              "Computational reconstruction",
+              "Scientific visualization and data analysis"
+            ]
+          },
+          {
+            "title": "Programming & tools",
+            "items": [
+              "Python (NumPy, SciPy, Pandas, Matplotlib, Seaborn, PyTorch)",
+              "MATLAB, Bash, Git, LaTeX"
+            ]
+          },
+          {
+            "title": "Astronomy",
+            "items": [
+              "Manual and motorized telescope operation"
+            ]
+          }
+        ],
+        "experience": [
+          {
+            "title": "Clerical Assistant",
+            "description": "Provide administrative and clerical support to faculty and departmental staff, including document organization and daily office responsibilities.",
+            "date": "Oct 2026–Present",
+            "context": "Department of Physics and Space Sciences · Florida Institute of Technology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recognition",
+      "title": "Recognition & leadership",
+      "summary": "Academic honors, mathematical modeling distinction, student organization leadership, and scientific outreach.",
+      "details": [],
+      "groups": [
+        {
+          "id": "recognition-honors",
+          "title": "Honors & awards",
+          "items": [
+            {
+              "title": "Meritorious distinction",
+              "meta": "SCUDEM Mathematical Modeling Competition, COMAP · 2026",
+              "description": "Awarded to the team’s mathematical modeling submission."
+            },
+            {
+              "title": "Sigma Pi Sigma",
+              "meta": "Physics Honor Society · Apr 2026",
+              "description": "Inducted in April 2026."
+            },
+            {
+              "title": "Dean’s List",
+              "meta": "Florida Institute of Technology · Fall 2025 and Spring 2026",
+              "description": "Recognized for academic achievement."
+            }
+          ]
+        },
+        {
+          "id": "recognition-leadership",
+          "title": "Leadership & organizations",
+          "items": [
+            {
+              "title": "Treasurer, Society of Physics Students",
+              "meta": "Florida Institute of Technology · Jan 2026–Present · Renewed for 2027",
+              "description": "Helped secure approximately $20,000 in funding for student participation in conferences, scientific meetings, and educational events. Managed organizational budgeting and supported conference travel, expense reimbursements, fundraising, and student outreach."
+            },
+            {
+              "title": "Vice President, Student Mathematical Society",
+              "meta": "Florida Institute of Technology · 2026–Present",
+              "description": "Student organization leadership."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "CV & contact",
+      "summary": "Download my curriculum vitae or find my professional profiles and university contact information.",
+      "details": [
+        {
+          "title": "Curriculum vitae",
+          "description": "Full curriculum vitae, including education, research, projects, academic honors, skills, leadership, and professional experience."
+        }
+      ]
+    }
+  ],
+  "cv": "/documents/Shane_Gilbertie_CV.pdf",
+  "timeline": [
+    {
+      "phase": "Past",
+      "period": "2025–2026",
+      "events": [
+        {
+          "date": "May 2025",
+          "title": "Associate’s degree",
+          "description": "Health Sciences · Indian River State College"
+        },
+        {
+          "date": "Jan–Aug 2026",
+          "title": "Ionospheric reconstruction",
+          "description": "Inverse beamforming research"
+        },
+        {
+          "date": "Mar–Apr 2026",
+          "title": "Scientific involvement",
+          "description": "APS Global Physics Summit · Sigma Pi Sigma"
+        },
+        {
+          "date": "Oct–Nov 2026",
+          "title": "SCUDEM",
+          "description": "Meritorious distinction, differential equations modeling"
+        }
+      ]
+    },
+    {
+      "phase": "Present",
+      "period": "2027–Present",
+      "events": [
+        {
+          "date": "2027–Present",
+          "title": "Florida Tech",
+          "description": "Physics and Applied Mathematics double major"
+        },
+        {
+          "date": "Spring 2027–Present",
+          "title": "Sine-Gordon equation",
+          "description": "Undergraduate mathematics research"
+        },
+        {
+          "date": "2026–Present",
+          "title": "Student leadership",
+          "description": "Society of Physics Students treasurer · Student Mathematical Society vice president"
+        },
+        {
+          "date": "Oct 2026–Present",
+          "title": "Physics and Space Sciences",
+          "description": "Departmental clerical assistant"
+        }
+      ]
+    },
+    {
+      "phase": "Future",
+      "period": "Planned / expected",
+      "events": [
+        {
+          "date": "May 2029",
+          "title": "Bachelor’s degree",
+          "description": "Expected graduation · Physics and Applied Mathematics"
+        }
+      ]
+    }
+  ],
+  "scientificInterests": [
+    {
+      "symbol": "B",
+      "title": "Magnetic confinement",
+      "description": "Charged-particle motion, magnetic fields, and the confinement of plasmas through electromagnetic interactions."
+    },
+    {
+      "symbol": "ℒ",
+      "title": "Classical & computational mechanics",
+      "description": "Lagrangian dynamics, coupled mechanical systems, gravitational N-body problems, and numerical integration."
+    },
+    {
+      "symbol": "∇²",
+      "title": "Mathematical physics",
+      "description": "Linear and nonlinear partial differential equations in electromagnetism, and the mathematical structure of physical systems."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+const {section} = Astro.props;
+---
+<section id="recognition" class="portfolio-section" aria-labelledby="recognition-heading">
+  <div class="section-intro">
+    <h2 id="recognition-heading">{section.title}</h2>
+    <p>{section.summary}</p>
+  </div>
+  <details class="section-folder">
+    <summary>Explore recognition &amp; leadership <span aria-hidden="true">+</span></summary>
+    <div class="project-accordion">
+      {section.groups.map(group=>(
+        <details id={group.id} class="project-entry">
+          <summary><div class="project-entry-label"><h3>{group.title}</h3></div><span class="project-entry-icon" aria-hidden="true">+</span></summary>
+          <div class="detail-content project-entry-content">
+            {group.items.map(item=>(
+              <article>
+                <h4>{item.title}</h4>
+                <p class="item-meta">{item.meta}</p>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </details>
+</section>

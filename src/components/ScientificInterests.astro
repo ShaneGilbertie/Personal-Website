@@ -1,0 +1,17 @@
+---
+const {interests}=Astro.props;
+---
+<section id="scientific-interests" class="portfolio-section interest-section" aria-labelledby="scientific-interests-title">
+  <div class="section-intro">
+    <h2 id="scientific-interests-title">Scientific interests</h2>
+  </div>
+  <div class="interest-grid">
+    {interests.map(interest=>(
+      <article class="interest-entry">
+        <span class="interest-symbol" aria-hidden="true">{interest.symbol}</span>
+        <h3>{interest.title}</h3>
+        <p>{interest.description}</p>
+      </article>
+    ))}
+  </div>
+</section>

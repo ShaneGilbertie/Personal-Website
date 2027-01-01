@@ -1,0 +1,12 @@
+---
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<div class="collision-banner" data-collision-banner>
+  <img data-banner-poster src={base+'/animations/particle-collision.webp'} alt="" width="1100" height="550" decoding="async" aria-hidden="true" />
+  <canvas data-banner-canvas hidden aria-hidden="true"></canvas>
+  <button type="button" class="banner-motion-toggle" data-banner-toggle hidden aria-label="Pause decorative particle animation">Pause animation</button>
+</div>
+<script>
+  import { mountCollisionBanner } from '../simulations/collision-banner.js';
+  document.querySelectorAll<HTMLElement>('[data-collision-banner]').forEach(mountCollisionBanner);
+</script>
