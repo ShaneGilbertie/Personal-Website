@@ -1,6 +1,6 @@
 # Shane Gilbertie — Personal Website
 
-A single-page academic and research portfolio built with Astro. Public deployment requires the owner’s approval.
+A single-page academic and research portfolio built with Astro.
 
 ## Local development
 
@@ -29,4 +29,3 @@ npm run preview
 - `docs/QA.md`: release checks.
 - `docs/DEPLOYMENT.md`: hosting, domain connection and update instructions.
 
-The initial configuration targets the GitHub Pages project path `/Personal-Website`. The manual GitHub Actions workflow runs tests, builds and audits the website before deployment from `main`. See `docs/DEPLOYMENT.md` for the initial release and custom domain setup.
